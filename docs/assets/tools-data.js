@@ -1,13 +1,13 @@
 // 由 scripts/gen-docs.mjs 生成, 请勿手改 (改动会被下次生成覆盖)
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
-  "version": "1.4.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 站长工具 等 119 个工具, 左侧活动栏一键进入",
+  "version": "1.5.0",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
   "publisher": "freewu",
   "extensionId": "freewu.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 119,
+  "total": 154,
   "types": [
     {
       "key": "convert",
@@ -27,6 +27,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "DistanceConvert",
           "name": "距离转换",
           "icon": "ColumnHeight"
+        },
+        {
+          "key": "RomanNumeral",
+          "name": "罗马数字",
+          "icon": "OrderedList"
         },
         {
           "key": "AreaConvert",
@@ -547,9 +552,170 @@ window.MAGIC_TOOLS_DATA = {
       ]
     },
     {
+      "key": "network",
+      "name": "网络工具",
+      "tools": [
+        {
+          "key": "PacketHeader",
+          "name": "报文头部可视化",
+          "icon": "Profile"
+        },
+        {
+          "key": "PortDuplex",
+          "name": "端口速率双工看板",
+          "icon": "Dashboard"
+        },
+        {
+          "key": "IpCheck",
+          "name": "公网/私网 IP 判断",
+          "icon": "Environment"
+        },
+        {
+          "key": "RouteSum",
+          "name": "路由汇总计算器",
+          "icon": "Fork"
+        },
+        {
+          "key": "RouteDraw",
+          "name": "路由路径绘图器",
+          "icon": "Branches"
+        },
+        {
+          "key": "RoutePriority",
+          "name": "路由优先级对比",
+          "icon": "Sliders"
+        },
+        {
+          "key": "WildcardMask",
+          "name": "通配符掩码计算器",
+          "icon": "BorderlessTable"
+        },
+        {
+          "key": "CidrOverlap",
+          "name": "网段重叠批量检测器",
+          "icon": "Warning"
+        },
+        {
+          "key": "MaskBinary",
+          "name": "掩码二进制可视化",
+          "icon": "FieldBinary"
+        },
+        {
+          "key": "MaskBatch",
+          "name": "掩码批量转换",
+          "icon": "Swap"
+        },
+        {
+          "key": "MaskNumberline",
+          "name": "掩码数轴可视化",
+          "icon": "ColumnHeight"
+        },
+        {
+          "key": "SubnetBits",
+          "name": "子网比特可视化",
+          "icon": "Block"
+        },
+        {
+          "key": "SubnetTool",
+          "name": "子网划分工具",
+          "icon": "SplitCells"
+        },
+        {
+          "key": "SubnetCheatSheet",
+          "name": "子网速查表",
+          "icon": "Table"
+        },
+        {
+          "key": "AclTool",
+          "name": "ACL 规则助手",
+          "icon": "FileProtect"
+        },
+        {
+          "key": "AsCheck",
+          "name": "AS 号校验",
+          "icon": "Audit"
+        },
+        {
+          "key": "CidrVisualizer",
+          "name": "CIDR 地址空间可视化",
+          "icon": "HeatMap"
+        },
+        {
+          "key": "DhcpPool",
+          "name": "DHCP 地址池规划器",
+          "icon": "CloudServer"
+        },
+        {
+          "key": "DnsRecordCheck",
+          "name": "DNS 记录校验器",
+          "icon": "SafetyCertificate"
+        },
+        {
+          "key": "IpSort",
+          "name": "IP 地址排序",
+          "icon": "OrderedList"
+        },
+        {
+          "key": "IpProtocol",
+          "name": "IP 协议号查询",
+          "icon": "ConsoleSql"
+        },
+        {
+          "key": "IpSubnetCalc",
+          "name": "IP 子网计算器",
+          "icon": "Partition"
+        },
+        {
+          "key": "Ipam",
+          "name": "IPAM 地址规划器",
+          "icon": "Database"
+        },
+        {
+          "key": "Ipv6Subnet",
+          "name": "IPv6 子网计算器",
+          "icon": "Global"
+        },
+        {
+          "key": "MacTool",
+          "name": "MAC 地址处理",
+          "icon": "Barcode"
+        },
+        {
+          "key": "MtuFragment",
+          "name": "MTU 分片可视化",
+          "icon": "PicCenter"
+        },
+        {
+          "key": "VlanVisualizer",
+          "name": "VLAN 隔离可视化",
+          "icon": "NodeIndex"
+        },
+        {
+          "key": "VlanPlanner",
+          "name": "VLAN 规划工具",
+          "icon": "Apartment"
+        },
+        {
+          "key": "VlanCheck",
+          "name": "VLAN ID 校验",
+          "icon": "CheckSquare"
+        },
+        {
+          "key": "VlsmCalc",
+          "name": "VLSM 规划计算器",
+          "icon": "DeploymentUnit"
+        }
+      ]
+    },
+    {
       "key": "webmaster",
       "name": "站长工具",
       "tools": [
+        {
+          "key": "BDPCalc",
+          "name": "带宽时延积 (BDP)",
+          "icon": "Wifi"
+        },
         {
           "key": "KeywordDensity",
           "name": "关键词密度",
@@ -601,6 +767,16 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "CloudServer"
         },
         {
+          "key": "NVRCalc",
+          "name": "NVR 存储计算",
+          "icon": "Hdd"
+        },
+        {
+          "key": "RAIDCalc",
+          "name": "RAID 容量计算",
+          "icon": "Database"
+        },
+        {
           "key": "RobotsTxtGenerator",
           "name": "robots.txt 生成",
           "icon": "Robot"
@@ -636,6 +812,11 @@ window.MAGIC_TOOLS_DATA = {
       "key": "misc",
       "name": "其它",
       "tools": [
+        {
+          "key": "GridPaper",
+          "name": "格子纸",
+          "icon": "BorderInner"
+        },
         {
           "key": "RegexTester",
           "name": "正则表达式",

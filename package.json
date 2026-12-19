@@ -1,8 +1,8 @@
 {
   "name": "magic-tools-vscode",
   "displayName": "Magic Tools",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 站长工具 等 119 个工具, 左侧活动栏一键进入",
-  "version": "1.4.0",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
+  "version": "1.5.0",
   "publisher": "freewu",
   "license": "MIT",
   "engines": {
