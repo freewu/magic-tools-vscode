@@ -13,7 +13,7 @@ import {
   type ContentMode, type GridStyle, type LineColor,
 } from './data';
 import {
-  buildSheetCss, buildSheetHtml, buildSheetPages, cellSizeMm, cellsPerPage, defaultGridOf, fillChars,
+  buildSheetCss, buildSheetHtml, buildSheetPages, buildSheetPreviewCss, cellSizeMm, cellsPerPage, defaultGridOf, fillChars,
   fillCharsByRow, fontFamilyOf, fontStack, getDefaultByRow, getDefaultCols, getDefaultFont, getDefaultGap,
   getDefaultLine, getDefaultLoop, getDefaultMode, getDefaultPages, getDefaultRows, getDefaultStyle, getDefaultText,
   measureInkOffsets, splitChars, totalCells,
@@ -98,6 +98,7 @@ const CopybookGenerator: React.FC = () => {
   }), [ locale, style, font, custom ]);
 
   const css = useMemo(() => buildSheetCss(custom), [ custom ]);
+  const previewCss = useMemo(() => buildSheetPreviewCss(custom), [ custom ]);
 
   const options = useMemo(() => ({
     style,
@@ -157,7 +158,7 @@ const CopybookGenerator: React.FC = () => {
 
   return (
     <>
-      <style>{ css }</style>
+      <style>{ previewCss }</style>
 
       {/* 顶部操作栏 */}
       <div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 8 } }>

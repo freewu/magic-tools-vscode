@@ -1,5 +1,5 @@
 // 字帖生成器: 文字拆字 / 分页 / A4 版式计算 / 打印页面构建
-import { A4_MM, PRINT_BASE_CSS, escapeHtml } from '../../lib/print';
+import { A4_MM, PRINT_BASE_CSS, PRINT_PREVIEW_BASE_CSS, escapeHtml } from '../../lib/print';
 import {
   CELL_LINE_MM, CHAR_RATIO, COLS_DEFAULT, COLS_MAX, COLS_MIN, CUSTOM_FAMILY, DEFAULT_GRID, FOOTER_MM,
   GAP_DEFAULT, GAP_MAX, GAP_MIN, GUIDE_LINE_MM, HEADER_MM, KEY_BY_ROW, KEY_COLS, KEY_FONT, KEY_GAP, KEY_LINE,
@@ -362,12 +362,11 @@ export function buildSheetHtml(o: CopybookOptions): string {
   return buildSheetPages(o).join('');
 }
 
-/** 版式样式 (含 A4 页面基础样式); 自定义字体时附加 @font-face */
-export function buildSheetCss(custom?: { data: string } | null): string {
+const cbSheetCss = (custom?: { data: string } | null): string => {
   const face = custom
     ? `@font-face { font-family: "${CUSTOM_FAMILY}"; src: url("${custom.data}"); font-display: swap; }\n`
     : '';
-  return `${PRINT_BASE_CSS}${face}
+  return `${face}
 .cb-pg {
   display: flex;
   flex-direction: column;
@@ -384,6 +383,16 @@ export function buildSheetCss(custom?: { data: string } | null): string {
 .cb-ch { position: relative; line-height: 1; font-weight: 400; }
 .cb-foot { font-size: 3.2mm; color: #888; text-align: right; }
 `;
+};
+
+/** 打印样式 (含 A4 页面基础样式); 自定义字体时附加 @font-face */
+export function buildSheetCss(custom?: { data: string } | null): string {
+  return `${PRINT_BASE_CSS}${cbSheetCss(custom)}`;
+}
+
+/** 页面内预览样式 (去掉 html/body 全局规则, 不污染 WebView 背景) */
+export function buildSheetPreviewCss(custom?: { data: string } | null): string {
+  return `${PRINT_PREVIEW_BASE_CSS}${cbSheetCss(custom)}`;
 }
 
 /** 预览 / 打印共用的字体栈 (自定义字体优先) */

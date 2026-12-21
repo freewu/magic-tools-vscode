@@ -9,11 +9,8 @@
 /** A4 纸张与默认页边距 (mm) */
 export const A4_MM = { width: 210, height: 297, margin: 12 };
 
-/** 打印文档基础样式: @page 尺寸 + 一页一个 .pg 容器 (调用方 CSS 需叠加在其后) */
-export const PRINT_BASE_CSS = `
-@page { size: A4 portrait; margin: 0; }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+const PAGE_CSS = `
+.pg, .pg * { box-sizing: border-box; }
 .pg {
   position: relative;
   width: ${A4_MM.width}mm;
@@ -27,6 +24,15 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
 }
 .pg:last-child { page-break-after: auto; break-after: auto; }
 `;
+
+/** 打印文档基础样式: @page 尺寸 + 一页一个 .pg 容器 (调用方 CSS 需叠加在其后) */
+export const PRINT_BASE_CSS = `
+@page { size: A4 portrait; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+${PAGE_CSS}`;
+
+/** 页面内预览基础样式: 不含 html/body 规则, 避免覆盖 WebView 外壳的背景色 */
+export const PRINT_PREVIEW_BASE_CSS = PAGE_CSS;
 
 /** HTML 文本转义 (标题等插入 head 的文本) */
 export function escapeHtml(s: string): string {

@@ -1,5 +1,5 @@
 // 数独生成器: 题目生成 (随机回溯 + 唯一解挖空) / A4 版式计算 / 打印页面构建
-import { A4_MM, PRINT_BASE_CSS } from '../../lib/print';
+import { A4_MM, PRINT_BASE_CSS, PRINT_PREVIEW_BASE_CSS } from '../../lib/print';
 import {
   BOX_LINE_MM, BOX_SHAPE, CAPTION_MM, CELL_LINE_MM, GRID_GAP_MM, KEY_DIFFICULTY, KEY_MODE, KEY_PAGES, KEY_SIZE,
   LINE_COLOR, PAGE_LAYOUT, PER_PAGE, TARGET_CLUES,
@@ -361,8 +361,7 @@ export function buildSheetHtml(o: SheetOptions): string {
   return buildSheetPages(o).join('');
 }
 
-/** 打印/预览共用样式 (含 A4 页面基础样式) */
-export const SHEET_CSS = `${PRINT_BASE_CSS}
+const SD_PAGE_CSS = `
 .sd-pg {
   display: flex;
   flex-direction: column;
@@ -380,6 +379,12 @@ export const SHEET_CSS = `${PRINT_BASE_CSS}
 .sd-grid td.sd-ans { color: #d40000; }
 .sd-foot { font-size: 3.2mm; color: #888; text-align: right; }
 `;
+
+/** 打印样式 (含 A4 页面基础样式) */
+export const SHEET_CSS = `${PRINT_BASE_CSS}${SD_PAGE_CSS}`;
+
+/** 页面内预览样式 (去掉 html/body 全局规则, 不污染 WebView 背景) */
+export const SHEET_PREVIEW_CSS = `${PRINT_PREVIEW_BASE_CSS}${SD_PAGE_CSS}`;
 
 // ==================== 设置项持久化 ====================
 

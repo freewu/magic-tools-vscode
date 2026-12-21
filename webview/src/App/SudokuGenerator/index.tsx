@@ -10,7 +10,7 @@ import {
   difficultyLabel, sizeLabel, type Difficulty, type GridSize, type PrintMode,
 } from './data';
 import {
-  SHEET_CSS, buildSheetHtml, buildSheetPages, cellMm, generatePuzzles, getDefaultDifficulty, getDefaultMode,
+  SHEET_CSS, SHEET_PREVIEW_CSS, buildSheetHtml, buildSheetPages, cellMm, generatePuzzles, getDefaultDifficulty, getDefaultMode,
   getDefaultPages, getDefaultSize, gridSideMm, randomSeed, type Puzzle, type SheetOptions, type SheetText,
 } from './lib';
 import SudokuGeneratorIntro from './intro';
@@ -100,7 +100,7 @@ const SudokuGenerator: React.FC = () => {
 
   return (
     <>
-      <style>{ SHEET_CSS }</style>
+      <style>{ SHEET_PREVIEW_CSS }</style>
 
       {/* 顶部操作栏 */}
       <div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 8 } }>
