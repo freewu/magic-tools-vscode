@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "1.7.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 运维工具 / 站长工具 等 184 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它 等 202 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 184,
+  "total": 202,
   "types": [
     {
       "key": "convert",
@@ -974,14 +974,89 @@ window.MAGIC_TOOLS_DATA = {
       "name": "其它",
       "tools": [
         {
+          "key": "Help",
+          "name": "帮助页面",
+          "icon": "QuestionCircle"
+        },
+        {
+          "key": "QrDecode",
+          "name": "二维码解析",
+          "icon": "Scan"
+        },
+        {
+          "key": "Pomodoro",
+          "name": "番茄时钟",
+          "icon": "FieldTime"
+        },
+        {
           "key": "GridPaper",
           "name": "格子纸",
           "icon": "BorderInner"
         },
         {
+          "key": "KeyboardKeyInfo",
+          "name": "键盘按键信息",
+          "icon": "MacCommand"
+        },
+        {
+          "key": "Metronome",
+          "name": "节拍器",
+          "icon": "Audio"
+        },
+        {
+          "key": "SensitiveWord",
+          "name": "敏感词检测",
+          "icon": "Warning"
+        },
+        {
+          "key": "ScreenRecorder",
+          "name": "屏幕录制",
+          "icon": "VideoCamera"
+        },
+        {
+          "key": "Setting",
+          "name": "设置",
+          "icon": "Setting"
+        },
+        {
+          "key": "Teleprompter",
+          "name": "提词器",
+          "icon": "Read"
+        },
+        {
+          "key": "FileDiff",
+          "name": "文件比较",
+          "icon": "Diff"
+        },
+        {
+          "key": "Favorites",
+          "name": "我的收藏",
+          "icon": "Star"
+        },
+        {
+          "key": "LineCount",
+          "name": "行数统计",
+          "icon": "Bars"
+        },
+        {
+          "key": "AppStore",
+          "name": "应用中心",
+          "icon": "Appstore"
+        },
+        {
           "key": "RegexTester",
           "name": "正则表达式",
           "icon": "Function"
+        },
+        {
+          "key": "AsciiTextArt",
+          "name": "ASCII 文字",
+          "icon": "Form"
+        },
+        {
+          "key": "BOMCheck",
+          "name": "BOM 检查",
+          "icon": "FileSearch"
         },
         {
           "key": "CIDRCalc",
@@ -992,6 +1067,21 @@ window.MAGIC_TOOLS_DATA = {
           "key": "Color",
           "name": "CSS 配色",
           "icon": "BgColors"
+        },
+        {
+          "key": "WebSocketDebug",
+          "name": "WebSocket 调试",
+          "icon": "Api"
+        },
+        {
+          "key": "ZipExtract",
+          "name": "Zip 解压",
+          "icon": "FolderOpen"
+        },
+        {
+          "key": "ZipCompress",
+          "name": "Zip 压缩",
+          "icon": "Compress"
         }
       ]
     }

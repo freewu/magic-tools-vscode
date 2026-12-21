@@ -33,6 +33,12 @@ export interface AppMeta {
   icon: string;
   /** 分类 (define.tsx 的 Type) */
   type: string;
+  /** 仅桌面版可用 (define.tsx 的 Desktop) */
+  desktop: boolean;
+  /** 仅 Web 版可用 (define.tsx 的 Web) */
+  web: boolean;
+  /** 新版本新增 (define.tsx 的 IsNew) */
+  isNew: boolean;
 }
 
 const defineGlob = import.meta.glob<Record<string, unknown>>('/src/App/*/define.tsx', { eager: true });
@@ -50,6 +56,9 @@ export const APP_LIST: AppMeta[] = Object.keys(defineGlob)
       name: String(mod.AppName ?? key),
       icon: String(mod.Icon ?? ''),
       type: String(mod.Type ?? ''),
+      desktop: mod.Desktop === true,
+      web: mod.Web === true,
+      isNew: mod.IsNew === true,
     };
   })
   .filter((app) => TYPE_KEYS.has(app.type))
