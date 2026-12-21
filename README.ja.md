@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開発者向けの「スイスアーミーナイフ」ツールボックスです。[magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）の
-**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / ウェブマスターツール / その他** という 10 カテゴリー、計 **154 個のツール** を VS Code に持ち込みました。
+**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 11 カテゴリー、計 **166 個のツール** を VS Code に持ち込みました。
 
 > 公式サイト（ツール一覧の検索 / .vsix のダウンロード）：<https://freewu.github.io/magic-tools-vscode/>
 
@@ -42,10 +42,11 @@
 | 値計算 | 15 | CRC / BCC / LRC、2 の補数、サブネット、PPI、バイト容量、圧縮率、ローン… |
 | フォーマット | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG フォーマッター、Markdown エディター、Mermaid、マインドマップ… |
 | 画像 | 1 | ピクセルアート |
-| ジェネレーター | 15 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、htpasswd、数独、練習帳… |
+| ジェネレーター | 14 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、数独、練習帳… |
 | ネットワークツール | 30 | サブネット計算、VLSM、CIDR 可視化、VLAN 設計、ルート集約、ACL ヘルパー、パケットヘッダー… |
-| ウェブマスターツール | 19 | UA 解析、ブラウザーフィンガープリント、Cookie 分析、robots / sitemap、Nginx / iptables / tc ルール、キーワード密度… |
-| その他 | 5 | 正規表現、Chmod 権限、CIDR 計算機、カラーピッカー |
+| 運用ツール | 20 | 設定ジェネレーター、Sysctl / Systemd / Fstab / sshd_config、SSH 鍵、Umask、LVM / クォータ / ディスク使用率予測、lsblk 解析、dmesg フィルター、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| ウェブマスターツール | 13 | UA 解析、ブラウザーフィンガープリント、Cookie 分析、robots / sitemap、キーワード密度… |
+| その他 | 4 | 正規表現、CIDR 計算機、カラーピッカー |
 
 ## 使い方
 
@@ -73,7 +74,7 @@ just dev-web     # フロントエンドのみ実行, ブラウザーで http://
 その他のよく使うコマンド（`just --list` で全一覧）：
 
 ```bash
-just test            # スモークテスト: jsdom で 154 個のツール + シェルをすべて描画
+just test            # スモークテスト: jsdom で 166 個のツール + シェルをすべて描画
 just check           # TypeScript 型チェック (ホスト + WebView の 2 つの tsconfig)
 just verify          # check + test + build + docs-check
 just package         # magic-tools-<version>.vsix をパッケージング
@@ -85,7 +86,7 @@ just docs-serve      # 公式サイトをローカルプレビュー http://loca
 just clean           # out/ dist/ *.vsix を削除
 ```
 
-バージョンは既定で `package.json` から読み込みます。一時的に上書きするには：`VERSION=1.6.0 just package`。
+バージョンは既定で `package.json` から読み込みます。一時的に上書きするには：`VERSION=1.7.0 just package`。
 
 VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張機能を実行 (拡張機能開発ホスト)** を選ぶと、自動的に `npm run build` が実行されます。
 
@@ -96,7 +97,7 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 ├─ src/net/                  ホストのネットワーク機能: DNS / 逆引き / Whois / MTR プローブ / ページ取得
 ├─ webview/                  WebView フロントエンド (React + antd, Vite ビルド)
 │  ├─ src/shell/             シェル: ツール一覧 / パネルコンテナー / antd テーマ適応 / ツールレジストリー
-│  ├─ src/App/               154 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
+│  ├─ src/App/               166 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
 │  ├─ src/lib/               共通ライブラリー (バイト/エンコード/ファイル/bignumber/対称暗号)
 │  ├─ src/hook/              locale / theme context (簡体・繁体・英語 / VSCode のライト・ダークに追従)
 │  └─ src/lib/vscode.ts      WebView <-> ホストのメッセージブリッジ (ファイル保存 / リンクを開く / ネットワークコマンド / 状態)
@@ -118,8 +119,8 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 `.github/workflows/release.yml` が `.vsix` のパッケージングと公開を行います：
 
 ```bash
-git tag v1.6.0            # バージョンは package.json と一致している必要があります (一致しない場合は workflow が失敗)
-git push origin v1.6.0
+git tag v1.7.0            # バージョンは package.json と一致している必要があります (一致しない場合は workflow が失敗)
+git push origin v1.7.0
 ```
 
 タグをプッシュする（または Actions で `Release VSIX` を手動実行してバージョンを入力する）と、自動的に：
@@ -154,8 +155,8 @@ workflow はデプロイをスキップして warning を残します（失敗�
 - 移行時に Tauri 関連の機能を削除しました：`webview/src/lib/tauri.ts` は薄いシムになり、ファイル保存はホストの
   `showSaveDialog` を使用（利用できない場合はブラウザーのダウンロードにフォールバック）、リンクを開く処理は
   `vscode.env.openExternal` を使用します。
-- `convert / codec / crypto / value-calc / formatter / image / generator / network / webmaster / misc` の
-  10 カテゴリー、計 154 個のツールを移行しました。上流の「ゲーム」カテゴリーと残りの画像ツールは移行していません。
+- `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc` の
+  11 カテゴリー、計 166 個のツールを移行しました。上流の「ゲーム」カテゴリーと残りの画像ツールは移行していません。
 - 上流で Tauri の Rust コマンドに依存していたネットワーク機能（生 DNS / ICMP / TCP Whois / CORS なしのページ取得）は、
   拡張機能のホスト側 `src/net/` で再実装しました。webview は `webview/src/lib/net-bridge.ts` を通して
   「コマンド名 + 引数」（Tauri コマンドと同名）を送るため、DNS クエリ、MTR、Whois、ページ TDK、Sitemap 検出が拡張機能でも動作します：

@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開發者的「瑞士刀」工具箱，將 [magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）中的
-**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 網路工具 / 站長工具 / 其它** 等十類共 **154 個工具** 帶進了 VS Code。
+**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十一類共 **166 個工具** 帶進了 VS Code。
 
 > 官網（可搜尋工具清單 / 下載 .vsix）：<https://freewu.github.io/magic-tools-vscode/>
 
@@ -42,10 +42,11 @@
 | 值計算 | 15 | CRC / BCC / LRC、補數、子網路、PPI、位元組容量、壓縮比、貸款… |
 | 格式化 | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG 格式化、Markdown 編輯器、Mermaid、心智圖… |
 | 圖片 | 1 | 像素畫 |
-| 產生器 | 15 | 二維碼 / 條碼、密碼、OTP、Cron、Mock 資料、Gitignore、htpasswd、數獨、習字帖… |
+| 產生器 | 14 | 二維碼 / 條碼、密碼、OTP、Cron、Mock 資料、Gitignore、數獨、習字帖… |
 | 網路工具 | 30 | 子網路計算、VLSM、CIDR 視覺化、VLAN 規劃、路由彙總、ACL 助手、封包標頭… |
-| 站長工具 | 19 | UA 解析、Browser 指紋、Cookie 分析、robots / sitemap、Nginx / iptables / tc 規則、關鍵字密度… |
-| 其它 | 5 | 正規表示式、Chmod 權限、CIDR 計算器、調色盤 |
+| 運維工具 | 20 | 設定產生器、Sysctl / Systemd / Fstab / sshd_config、SSH 金鑰、Umask、LVM / 配額 / 磁碟水位、lsblk 解析、dmesg 過濾、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| 站長工具 | 13 | UA 解析、Browser 指紋、Cookie 分析、robots / sitemap、關鍵字密度… |
+| 其它 | 4 | 正規表示式、CIDR 計算器、調色盤 |
 
 ## 使用方式
 
@@ -73,7 +74,7 @@ just dev-web     # 只執行前端, 瀏覽器開啟 http://localhost:1212/?app=A
 其他常用命令（`just --list` 查看全部）：
 
 ```bash
-just test            # 冒煙測試: 在 jsdom 中渲染全部 154 個工具 + 外殼
+just test            # 冒煙測試: 在 jsdom 中渲染全部 166 個工具 + 外殼
 just check           # TypeScript 類型檢查 (宿主 + WebView 兩套 tsconfig)
 just verify          # check + test + build + docs-check
 just package         # 封裝 magic-tools-<version>.vsix
@@ -85,7 +86,7 @@ just docs-serve      # 本機預覽官網 http://localhost:1313
 just clean           # 清理 out/ dist/ *.vsix
 ```
 
-版本號預設讀取 `package.json`，可暫時覆蓋：`VERSION=1.6.0 just package`。
+版本號預設讀取 `package.json`，可暫時覆蓋：`VERSION=1.7.0 just package`。
 
 也可以在 VS Code 中除錯：於 `.vscode/launch.json` 選擇 **執行擴充功能 (擴充功能開發宿主)**，會自動先執行 `npm run build`。
 
@@ -96,7 +97,7 @@ just clean           # 清理 out/ dist/ *.vsix
 ├─ src/net/                  宿主網路能力: DNS / 反向解析 / Whois / MTR 探測 / 網頁擷取
 ├─ webview/                  WebView 前端 (React + antd, Vite 建置)
 │  ├─ src/shell/             外殼: 工具清單 / 面板容器 / antd 主題適配 / 工具註冊表
-│  ├─ src/App/               154 個工具 (遷移自 magic-tools, 每個目錄一個工具)
+│  ├─ src/App/               166 個工具 (遷移自 magic-tools, 每個目錄一個工具)
 │  ├─ src/lib/               共用工具庫 (位元組/編碼/檔案/bignumber/對稱加密)
 │  ├─ src/hook/              locale / theme context (簡體·繁體·英文 / 跟隨 VSCode 深淺色)
 │  └─ src/lib/vscode.ts      WebView <-> 宿主的訊息橋 (儲存檔案 / 開啟連結 / 網路命令 / 狀態)
@@ -118,8 +119,8 @@ just clean           # 清理 out/ dist/ *.vsix
 `.github/workflows/release.yml` 負責封裝並發布 `.vsix`：
 
 ```bash
-git tag v1.6.0            # 版本號必須與 package.json 一致 (不一致則 workflow 直接報錯)
-git push origin v1.6.0
+git tag v1.7.0            # 版本號必須與 package.json 一致 (不一致則 workflow 直接報錯)
+git push origin v1.7.0
 ```
 
 推送標籤（或在 Actions 中手動觸發 `Release VSIX` 並填入版本號）後會自動：
@@ -153,8 +154,8 @@ just docs-serve    # 本機預覽 http://localhost:1313
 
 - 遷移時移除了 Tauri 相關能力：`webview/src/lib/tauri.ts` 變成薄殼，儲存檔案走宿主
   `showSaveDialog`，不可用時降級為瀏覽器下載；開啟連結走 `vscode.env.openExternal`。
-- 遷移了 `convert / codec / crypto / value-calc / formatter / image / generator / network / webmaster / misc`
-  十類共 154 個工具；上游的「遊戲」類與其餘圖片類工具未遷移。
+- 遷移了 `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`
+  十一類共 166 個工具；上游的「遊戲」類與其餘圖片類工具未遷移。
 - 上游依賴 Tauri Rust 命令的網路能力（原始 DNS / ICMP / TCP Whois / 無 CORS 網頁擷取）在擴充功能中由宿主側
   `src/net/` 重新實作，webview 透過 `webview/src/lib/net-bridge.ts` 傳遞「命令名 + 參數」（與 Tauri 命令同名），
   因此 DNS 查詢、MTR、Whois、網頁 TDK、Sitemap 偵測在擴充功能中可正常使用：

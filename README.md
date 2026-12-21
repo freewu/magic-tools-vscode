@@ -8,9 +8,9 @@ English | [简体中文](https://github.com/freewu/magic-tools-vscode/blob/main/
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A developer's "Swiss Army knife" toolbox: it brings **154 tools** across 10 categories from
+A developer's "Swiss Army knife" toolbox: it brings **166 tools** across 11 categories from
 [magic-tools](https://github.com/freewu/magic-tools) (the Tauri + React desktop app) —
-**type conversion / encoding & decoding / cryptography / value calculation / formatting / image / generators / network tools / webmaster tools / misc** — right into VS Code.
+**type conversion / encoding & decoding / cryptography / value calculation / formatting / image / generators / network tools / ops tools / webmaster tools / misc** — right into VS Code.
 
 > Website (searchable tool list / `.vsix` downloads): <https://freewu.github.io/magic-tools-vscode/>
 
@@ -43,10 +43,11 @@ A developer's "Swiss Army knife" toolbox: it brings **154 tools** across 10 cate
 | Value calculation | 15 | CRC / BCC / LRC, two's complement, subnets, PPI, byte sizes, compression ratio, loans… |
 | Formatting | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG formatters, Markdown editor, Mermaid, mind maps… |
 | Image | 1 | Pixel art |
-| Generators | 15 | QR codes / barcodes, passwords, OTP, Cron, mock data, `.gitignore`, htpasswd, Sudoku, copybooks… |
+| Generators | 14 | QR codes / barcodes, passwords, OTP, Cron, mock data, `.gitignore`, Sudoku, copybooks… |
 | Network tools | 30 | Subnet calculator, VLSM, CIDR visualization, VLAN planning, route summarization, ACL helper, packet headers… |
-| Webmaster tools | 19 | UA parser, browser fingerprint, cookie analysis, robots / sitemap, Nginx / iptables / tc rules, keyword density… |
-| Misc | 5 | Regular expressions, Chmod permissions, CIDR calculator, color picker |
+| Ops tools | 20 | Config generator, Sysctl / Systemd / Fstab / sshd_config, SSH keys, Umask, LVM / quota / disk watermark, lsblk parser, dmesg filter, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| Webmaster tools | 13 | UA parser, browser fingerprint, cookie analysis, robots / sitemap, keyword density… |
+| Misc | 4 | Regular expressions, CIDR calculator, color picker |
 
 ## Usage
 
@@ -74,7 +75,7 @@ just dev-web     # frontend only, open http://localhost:1212/?app=AESCrypto in a
 Other common commands (`just --list` shows all):
 
 ```bash
-just test            # smoke test: render all 154 tools + shell in jsdom
+just test            # smoke test: render all 166 tools + shell in jsdom
 just check           # TypeScript type check (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # package magic-tools-<version>.vsix
@@ -86,7 +87,7 @@ just docs-serve      # preview website at http://localhost:1313
 just clean           # remove out/ dist/ *.vsix
 ```
 
-The version defaults to `package.json`; override it with `VERSION=1.6.0 just package`.
+The version defaults to `package.json`; override it with `VERSION=1.7.0 just package`.
 
 You can also use the `.vscode/launch.json` configuration **Run Extension (Extension Development Host)**, which runs `npm run build` first.
 
@@ -97,7 +98,7 @@ You can also use the `.vscode/launch.json` configuration **Run Extension (Extens
 ├─ src/net/                  host network: DNS / reverse DNS / Whois / MTR probe / page fetching
 ├─ webview/                  WebView frontend (React + antd, built by Vite)
 │  ├─ src/shell/             shell: tool list / panel container / antd theme / tool registry
-│  ├─ src/App/               154 tools (migrated from magic-tools, one directory per tool)
+│  ├─ src/App/               166 tools (migrated from magic-tools, one directory per tool)
 │  ├─ src/lib/               shared utilities (bytes / encoding / files / bignumber / symmetric crypto)
 │  ├─ src/hook/              locale / theme contexts (zh-CN · zh-TW · en; follows VS Code light/dark)
 │  └─ src/lib/vscode.ts      WebView <-> host message bridge (save file / open link / network / state)
@@ -119,8 +120,8 @@ You can also use the `.vscode/launch.json` configuration **Run Extension (Extens
 `.github/workflows/release.yml` packages and publishes the `.vsix`:
 
 ```bash
-git tag v1.6.0            # the version must match package.json (the workflow fails otherwise)
-git push origin v1.6.0
+git tag v1.7.0            # the version must match package.json (the workflow fails otherwise)
+git push origin v1.7.0
 ```
 
 Pushing a tag (or manually running **Release VSIX** in Actions with a version) will:
@@ -156,7 +157,7 @@ Live site: <https://freewu.github.io/magic-tools-vscode/>
 - Tauri-specific capabilities were removed during migration: `webview/src/lib/tauri.ts` is a thin shim,
   saving files uses the host `showSaveDialog` (falling back to browser download), and opening links uses
   `vscode.env.openExternal`.
-- Ported 10 categories with 154 tools: `convert / codec / crypto / value-calc / formatter / image / generator / network / webmaster / misc`.
+- Ported 11 categories with 166 tools: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
   The upstream "games" category and the remaining image tools were not ported.
 - Network capabilities that the upstream app implements with Tauri Rust commands (raw DNS / ICMP / TCP Whois /
   CORS-free page fetching) are re-implemented on the host side in `src/net/`; the webview dispatches

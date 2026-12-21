@@ -8,9 +8,9 @@
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-La "navaja suiza" del desarrollador: reúne **154 herramientas** en 10 categorías de
+La "navaja suiza" del desarrollador: reúne **166 herramientas** en 11 categorías de
 [magic-tools](https://github.com/freewu/magic-tools) (la versión de escritorio Tauri + React) —
-**conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / herramientas de red / herramientas para webmasters / otros** — directamente dentro de VS Code.
+**conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / herramientas de red / herramientas de operaciones / herramientas para webmasters / otros** — directamente dentro de VS Code.
 
 > Sitio web (lista de herramientas con búsqueda / descarga de .vsix): <https://freewu.github.io/magic-tools-vscode/>
 
@@ -43,10 +43,11 @@ La "navaja suiza" del desarrollador: reúne **154 herramientas** en 10 categorí
 | Cálculo de valores | 15 | CRC / BCC / LRC, complemento a dos, subredes, PPI, tamaños en bytes, ratio de compresión, préstamos… |
 | Formateo | 12 | Formateadores JSON / JSON5 / JS / XML / HTML / SQL / SVG, editor Markdown, Mermaid, mapas mentales… |
 | Imagen | 1 | Pixel art |
-| Generadores | 15 | Códigos QR / de barras, contraseñas, OTP, Cron, datos de prueba, Gitignore, htpasswd, sudoku, cuadernos de caligrafía… |
+| Generadores | 14 | Códigos QR / de barras, contraseñas, OTP, Cron, datos de prueba, Gitignore, sudoku, cuadernos de caligrafía… |
 | Herramientas de red | 30 | Calculadora de subredes, VLSM, visualización CIDR, planificación VLAN, sumarización de rutas, asistente ACL, cabeceras de paquetes… |
-| Herramientas para webmasters | 19 | Analizador de UA, huella del navegador, análisis de cookies, robots / sitemap, reglas Nginx / iptables / tc, densidad de palabras clave… |
-| Otros | 5 | Expresiones regulares, permisos Chmod, calculadora CIDR, selector de color |
+| Herramientas de operaciones | 20 | Generador de configuración, Sysctl / Systemd / Fstab / sshd_config, claves SSH, Umask, LVM / cuota / nivel de disco, analizador lsblk, filtro dmesg, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| Herramientas para webmasters | 13 | Analizador de UA, huella del navegador, análisis de cookies, robots / sitemap, densidad de palabras clave… |
+| Otros | 4 | Expresiones regulares, calculadora CIDR, selector de color |
 
 ## Uso
 
@@ -74,7 +75,7 @@ just dev-web     # solo frontend, abrir http://localhost:1212/?app=AESCrypto en 
 Otros comandos habituales (`just --list` muestra todos):
 
 ```bash
-just test            # prueba de humo: renderiza las 154 herramientas + el shell en jsdom
+just test            # prueba de humo: renderiza las 166 herramientas + el shell en jsdom
 just check           # comprobación de tipos de TypeScript (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # empaqueta magic-tools-<version>.vsix
@@ -86,7 +87,7 @@ just docs-serve      # vista previa local del sitio web en http://localhost:1313
 just clean           # limpia out/ dist/ *.vsix
 ```
 
-La versión se lee por defecto de `package.json`; se puede sobrescribir temporalmente con `VERSION=1.6.0 just package`.
+La versión se lee por defecto de `package.json`; se puede sobrescribir temporalmente con `VERSION=1.7.0 just package`.
 
 También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension Development Host)** en `.vscode/launch.json`, que ejecuta antes `npm run build`.
 
@@ -97,7 +98,7 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 ├─ src/net/                  red del host: DNS / DNS inverso / Whois / sonda MTR / descarga de páginas
 ├─ webview/                  frontend WebView (React + antd, compilado con Vite)
 │  ├─ src/shell/             shell: lista de herramientas / contenedor de paneles / tema antd / registro de herramientas
-│  ├─ src/App/               154 herramientas (migradas de magic-tools, un directorio por herramienta)
+│  ├─ src/App/               166 herramientas (migradas de magic-tools, un directorio por herramienta)
 │  ├─ src/lib/               utilidades compartidas (bytes / codificación / archivos / bignumber / cifrado simétrico)
 │  ├─ src/hook/              contextos de locale / tema (zh-CN · zh-TW · en; sigue el tema claro/oscuro de VS Code)
 │  └─ src/lib/vscode.ts      puente de mensajes WebView <-> host (guardar archivo / abrir enlace / red / estado)
@@ -119,8 +120,8 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 `.github/workflows/release.yml` empaqueta y publica el `.vsix`:
 
 ```bash
-git tag v1.6.0            # la versión debe coincidir con package.json (si no, el workflow falla)
-git push origin v1.6.0
+git tag v1.7.0            # la versión debe coincidir con package.json (si no, el workflow falla)
+git push origin v1.7.0
 ```
 
 Al subir una etiqueta (o ejecutar manualmente **Release VSIX** en Actions indicando la versión) se hará automáticamente:
@@ -155,7 +156,7 @@ Sitio en producción: <https://freewu.github.io/magic-tools-vscode/>
 
 - Se eliminaron las capacidades específicas de Tauri: `webview/src/lib/tauri.ts` es un shim fino, guardar archivos usa
   `showSaveDialog` del host (con descarga del navegador como alternativa) y abrir enlaces usa `vscode.env.openExternal`.
-- Se migraron 10 categorías con 154 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / webmaster / misc`.
+- Se migraron 11 categorías con 166 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
   La categoría "juegos" del proyecto original y el resto de herramientas de imagen no se migraron.
 - Las capacidades de red que el proyecto original implementa con comandos Rust de Tauri (DNS sin procesar / ICMP / Whois TCP /
   descarga de páginas sin CORS) se reimplementan en el host en `src/net/`; el webview envía

@@ -1,8 +1,8 @@
 {
   "name": "magic-tools-vscode",
   "displayName": "Magic Tools",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
-  "version": "1.6.0",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 运维工具 / 站长工具 等 166 个工具, 左侧活动栏一键进入",
+  "version": "1.7.0",
   "publisher": "bluefrog",
   "icon": "assets/icon.png",
   "galleryBanner": {
@@ -31,7 +31,11 @@
     "regex",
     "chmod",
     "cidr",
-    "qrcode"
+    "qrcode",
+    "ops",
+    "ssh",
+    "sysctl",
+    "systemd"
   ],
   "repository": {
     "type": "git",

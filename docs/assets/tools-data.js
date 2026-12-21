@@ -1,13 +1,13 @@
 // 由 scripts/gen-docs.mjs 生成, 请勿手改 (改动会被下次生成覆盖)
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
-  "version": "1.6.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
+  "version": "1.7.0",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 运维工具 / 站长工具 等 166 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 154,
+  "total": 166,
   "types": [
     {
       "key": "convert",
@@ -540,11 +540,6 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Schedule"
         },
         {
-          "key": "HtpasswdGenerator",
-          "name": "htpasswd 生成",
-          "icon": "UserAdd"
-        },
-        {
           "key": "OTPGenerator",
           "name": "OTP 密码生成器",
           "icon": "Hourglass"
@@ -708,14 +703,115 @@ window.MAGIC_TOOLS_DATA = {
       ]
     },
     {
-      "key": "webmaster",
-      "name": "站长工具",
+      "key": "ops",
+      "name": "运维工具",
       "tools": [
+        {
+          "key": "DiskWatermark",
+          "name": "磁盘水位预估",
+          "icon": "Dashboard"
+        },
         {
           "key": "BDPCalc",
           "name": "带宽时延积 (BDP)",
           "icon": "Wifi"
         },
+        {
+          "key": "ConfigGenerator",
+          "name": "配置生成器",
+          "icon": "Control"
+        },
+        {
+          "key": "QuotaPlanner",
+          "name": "文件系统配额估算",
+          "icon": "DotChart"
+        },
+        {
+          "key": "Chmod",
+          "name": "Chmod 权限",
+          "icon": "Safety"
+        },
+        {
+          "key": "DmesgFilter",
+          "name": "dmesg 关键字过滤",
+          "icon": "FileSearch"
+        },
+        {
+          "key": "FstabGen",
+          "name": "Fstab 生成与校验",
+          "icon": "Table"
+        },
+        {
+          "key": "HtpasswdGenerator",
+          "name": "htpasswd 生成",
+          "icon": "UserAdd"
+        },
+        {
+          "key": "IptablesRules",
+          "name": "iptables 规则",
+          "icon": "Fire"
+        },
+        {
+          "key": "LsblkParser",
+          "name": "lsblk 解析器",
+          "icon": "Database"
+        },
+        {
+          "key": "LVMCalc",
+          "name": "LVM 规划计算器",
+          "icon": "Hdd"
+        },
+        {
+          "key": "NginxConfig",
+          "name": "nginx 配置",
+          "icon": "CloudServer"
+        },
+        {
+          "key": "NVRCalc",
+          "name": "NVR 存储计算",
+          "icon": "Hdd"
+        },
+        {
+          "key": "RAIDCalc",
+          "name": "RAID 容量计算",
+          "icon": "Database"
+        },
+        {
+          "key": "SSHKeyGen",
+          "name": "SSH 密钥生成器",
+          "icon": "Key"
+        },
+        {
+          "key": "SshdGen",
+          "name": "sshd_config 生成器",
+          "icon": "Lock"
+        },
+        {
+          "key": "SysctlGen",
+          "name": "Sysctl 参数生成",
+          "icon": "Sliders"
+        },
+        {
+          "key": "SystemdGen",
+          "name": "Systemd Unit 生成器",
+          "icon": "Thunderbolt"
+        },
+        {
+          "key": "TcRules",
+          "name": "tc 规则",
+          "icon": "Control"
+        },
+        {
+          "key": "UmaskCalc",
+          "name": "Umask 权限计算",
+          "icon": "FileProtect"
+        }
+      ]
+    },
+    {
+      "key": "webmaster",
+      "name": "站长工具",
+      "tools": [
         {
           "key": "KeywordDensity",
           "name": "关键词密度",
@@ -752,29 +848,9 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Delete"
         },
         {
-          "key": "IptablesRules",
-          "name": "iptables 规则",
-          "icon": "Fire"
-        },
-        {
           "key": "MtrQuery",
           "name": "MTR 查询",
           "icon": "RadarChart"
-        },
-        {
-          "key": "NginxConfig",
-          "name": "nginx 配置",
-          "icon": "CloudServer"
-        },
-        {
-          "key": "NVRCalc",
-          "name": "NVR 存储计算",
-          "icon": "Hdd"
-        },
-        {
-          "key": "RAIDCalc",
-          "name": "RAID 容量计算",
-          "icon": "Database"
         },
         {
           "key": "RobotsTxtGenerator",
@@ -785,11 +861,6 @@ window.MAGIC_TOOLS_DATA = {
           "key": "SitemapCheck",
           "name": "Sitemap 检查",
           "icon": "Apartment"
-        },
-        {
-          "key": "TcRules",
-          "name": "tc 规则",
-          "icon": "Control"
         },
         {
           "key": "UserAgentParser",
@@ -821,11 +892,6 @@ window.MAGIC_TOOLS_DATA = {
           "key": "RegexTester",
           "name": "正则表达式",
           "icon": "Function"
-        },
-        {
-          "key": "Chmod",
-          "name": "Chmod 权限",
-          "icon": "Safety"
         },
         {
           "key": "CIDRCalc",
