@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "1.7.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 运维工具 / 站长工具 等 166 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 运维工具 / 站长工具 等 184 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 166,
+  "total": 184,
   "types": [
     {
       "key": "convert",
@@ -464,9 +464,99 @@ window.MAGIC_TOOLS_DATA = {
       "name": "图片",
       "tools": [
         {
+          "key": "CodeShot",
+          "name": "代码截图",
+          "icon": "Code"
+        },
+        {
+          "key": "ImageResize",
+          "name": "图片调整",
+          "icon": "Expand"
+        },
+        {
+          "key": "ImageSplit",
+          "name": "图片分割",
+          "icon": "SplitCells"
+        },
+        {
+          "key": "ImageNegative",
+          "name": "图片负片",
+          "icon": "Moon"
+        },
+        {
+          "key": "ImageGrayscale",
+          "name": "图片黑白化",
+          "icon": "Sun"
+        },
+        {
+          "key": "ImageColorPicker",
+          "name": "图片取色",
+          "icon": "Eye"
+        },
+        {
+          "key": "ImageSharpen",
+          "name": "图片锐化",
+          "icon": "Sliders"
+        },
+        {
+          "key": "ImageWatermark",
+          "name": "图片水印",
+          "icon": "Copyright"
+        },
+        {
+          "key": "ImageColor",
+          "name": "图片主题色",
+          "icon": "Highlight"
+        },
+        {
+          "key": "ImageToSvg",
+          "name": "图片转 SVG",
+          "icon": "Sketch"
+        },
+        {
           "key": "PixelArt",
           "name": "像素图",
           "icon": "PicCenter"
+        },
+        {
+          "key": "PlaceholderImage",
+          "name": "占位图片",
+          "icon": "Border"
+        },
+        {
+          "key": "AppIconGenerator",
+          "name": "App Icon 生成",
+          "icon": "AppstoreAdd"
+        },
+        {
+          "key": "AsciiImageGenerator",
+          "name": "ASCII 图片",
+          "icon": "FontColors"
+        },
+        {
+          "key": "Base64Image",
+          "name": "Base64图片",
+          "icon": "FileImage"
+        },
+        {
+          "key": "GifSplit",
+          "name": "GIF 拆解",
+          "icon": "Scissor"
+        },
+        {
+          "key": "GifGenerator",
+          "name": "GIF 生成",
+          "icon": "Gif"
+        },
+        {
+          "key": "IcoGenerator",
+          "name": "ICO 生成",
+          "icon": "Windows"
+        },
+        {
+          "key": "ShieldBadgeGenerator",
+          "name": "Shield Badge 生成",
+          "icon": "Tag"
         }
       ]
     },

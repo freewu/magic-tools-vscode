@@ -95,7 +95,7 @@ const SHOTS = [
         publisher: 'bluefrog',
         categories: ['类型转换', '编解码', '加解密', '格式化', '运维工具'],
         features: [
-          { name: '纯前端运行', offline: true, tools: 166 },
+          { name: '纯前端运行', offline: true, tools: 184 },
           { name: 'WebView 面板', theme: 'auto', locale: ['zh-CN', 'zh-TW', 'en'] }
         ],
         repository: { type: 'git', url: 'https://github.com/freewu/magic-tools-vscode.git' }

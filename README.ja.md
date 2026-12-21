@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開発者向けの「スイスアーミーナイフ」ツールボックスです。[magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）の
-**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 11 カテゴリー、計 **166 個のツール** を VS Code に持ち込みました。
+**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 11 カテゴリー、計 **184 個のツール** を VS Code に持ち込みました。
 
 > 公式サイト（ツール一覧の検索 / .vsix のダウンロード）：<https://freewu.github.io/magic-tools-vscode/>
 
@@ -41,7 +41,7 @@
 | 暗号化・復号 | 23 | AES / DES / 3DES / RC2 / RC4 / SM2 / SM4 / SM9、ハッシュ、HMAC、bcrypt、JWT… |
 | 値計算 | 15 | CRC / BCC / LRC、2 の補数、サブネット、PPI、バイト容量、圧縮率、ローン… |
 | フォーマット | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG フォーマッター、Markdown エディター、Mermaid、マインドマップ… |
-| 画像 | 1 | ピクセルアート |
+| 画像 | 19 | App Icon / ICO / GIF 生成、GIF 分割、画像リサイズ / 分割 / 透かし、画像スポイト / テーマカラー、グレースケール、ネガ、シャープ、画像から SVG、Base64 画像、ASCII 画像、プレースホルダー画像、コードスクリーンショット、Shield Badge、ピクセルアート… |
 | ジェネレーター | 14 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、数独、練習帳… |
 | ネットワークツール | 30 | サブネット計算、VLSM、CIDR 可視化、VLAN 設計、ルート集約、ACL ヘルパー、パケットヘッダー… |
 | 運用ツール | 20 | 設定ジェネレーター、Sysctl / Systemd / Fstab / sshd_config、SSH 鍵、Umask、LVM / クォータ / ディスク使用率予測、lsblk 解析、dmesg フィルター、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
@@ -74,7 +74,7 @@ just dev-web     # フロントエンドのみ実行, ブラウザーで http://
 その他のよく使うコマンド（`just --list` で全一覧）：
 
 ```bash
-just test            # スモークテスト: jsdom で 166 個のツール + シェルをすべて描画
+just test            # スモークテスト: jsdom で 184 個のツール + シェルをすべて描画
 just check           # TypeScript 型チェック (ホスト + WebView の 2 つの tsconfig)
 just verify          # check + test + build + docs-check
 just package         # magic-tools-<version>.vsix をパッケージング
@@ -97,7 +97,7 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 ├─ src/net/                  ホストのネットワーク機能: DNS / 逆引き / Whois / MTR プローブ / ページ取得
 ├─ webview/                  WebView フロントエンド (React + antd, Vite ビルド)
 │  ├─ src/shell/             シェル: ツール一覧 / パネルコンテナー / antd テーマ適応 / ツールレジストリー
-│  ├─ src/App/               166 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
+│  ├─ src/App/               184 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
 │  ├─ src/lib/               共通ライブラリー (バイト/エンコード/ファイル/bignumber/対称暗号)
 │  ├─ src/hook/              locale / theme context (簡体・繁体・英語 / VSCode のライト・ダークに追従)
 │  └─ src/lib/vscode.ts      WebView <-> ホストのメッセージブリッジ (ファイル保存 / リンクを開く / ネットワークコマンド / 状態)
@@ -156,7 +156,7 @@ workflow はデプロイをスキップして warning を残します（失敗�
   `showSaveDialog` を使用（利用できない場合はブラウザーのダウンロードにフォールバック）、リンクを開く処理は
   `vscode.env.openExternal` を使用します。
 - `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc` の
-  11 カテゴリー、計 166 個のツールを移行しました。上流の「ゲーム」カテゴリーと残りの画像ツールは移行していません。
+  11 カテゴリー、計 184 個のツールを移行しました。上流の「ゲーム」カテゴリーは移行していません（画像カテゴリーはすべて移行済み）。
 - 上流で Tauri の Rust コマンドに依存していたネットワーク機能（生 DNS / ICMP / TCP Whois / CORS なしのページ取得）は、
   拡張機能のホスト側 `src/net/` で再実装しました。webview は `webview/src/lib/net-bridge.ts` を通して
   「コマンド名 + 引数」（Tauri コマンドと同名）を送るため、DNS クエリ、MTR、Whois、ページ TDK、Sitemap 検出が拡張機能でも動作します：
@@ -173,7 +173,7 @@ workflow はデプロイをスキップして warning を残します（失敗�
 - 型/互換性の微調整（動作は不変）：`ColorConvert` / `Color` の `color-convert` をデフォルトインポートに変更、
   `Hash/HmacHash/KeccakHash/SHA3Hash` の型を `export type` に変更、
   `ComplementCalc` の判別式を `r.ok === false` に変更、`Unicode` の配列に `string[]` を明示、
-  `lib/index.ts` の `debounce` 内部タイムスタンプを `number | null` に変更（`strictNullChecks` の絞り込み要件）。
+  `lib/index.ts` の `debounce` 内部タイムスタンプを `number | null` に変更（`strictNullChecks` の絞り込み要件）；画像カテゴリーの移行では `ImageColor` の `color-convert` をデフォルトインポートに変更し、`AppIconGenerator` / `ShieldBadgeGenerator` / `PlaceholderImage` に明示的な型を追加しました。
 
 ## ライセンス
 

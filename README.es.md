@@ -8,7 +8,7 @@
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-La "navaja suiza" del desarrollador: reúne **166 herramientas** en 11 categorías de
+La "navaja suiza" del desarrollador: reúne **184 herramientas** en 11 categorías de
 [magic-tools](https://github.com/freewu/magic-tools) (la versión de escritorio Tauri + React) —
 **conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / herramientas de red / herramientas de operaciones / herramientas para webmasters / otros** — directamente dentro de VS Code.
 
@@ -42,7 +42,7 @@ La "navaja suiza" del desarrollador: reúne **166 herramientas** en 11 categorí
 | Criptografía | 23 | AES / DES / 3DES / RC2 / RC4 / SM2 / SM4 / SM9, hashes, HMAC, bcrypt, JWT… |
 | Cálculo de valores | 15 | CRC / BCC / LRC, complemento a dos, subredes, PPI, tamaños en bytes, ratio de compresión, préstamos… |
 | Formateo | 12 | Formateadores JSON / JSON5 / JS / XML / HTML / SQL / SVG, editor Markdown, Mermaid, mapas mentales… |
-| Imagen | 1 | Pixel art |
+| Imagen | 19 | Generador de iconos de app / ICO / GIF, división de GIF, redimensionar / dividir / marca de agua, selector de color / paleta, escala de grises, negativo, enfoque, imagen a SVG, imagen Base64 / ASCII, imagen de marcador de posición, captura de código, shield badge, pixel art… |
 | Generadores | 14 | Códigos QR / de barras, contraseñas, OTP, Cron, datos de prueba, Gitignore, sudoku, cuadernos de caligrafía… |
 | Herramientas de red | 30 | Calculadora de subredes, VLSM, visualización CIDR, planificación VLAN, sumarización de rutas, asistente ACL, cabeceras de paquetes… |
 | Herramientas de operaciones | 20 | Generador de configuración, Sysctl / Systemd / Fstab / sshd_config, claves SSH, Umask, LVM / cuota / nivel de disco, analizador lsblk, filtro dmesg, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
@@ -75,7 +75,7 @@ just dev-web     # solo frontend, abrir http://localhost:1212/?app=AESCrypto en 
 Otros comandos habituales (`just --list` muestra todos):
 
 ```bash
-just test            # prueba de humo: renderiza las 166 herramientas + el shell en jsdom
+just test            # prueba de humo: renderiza las 184 herramientas + el shell en jsdom
 just check           # comprobación de tipos de TypeScript (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # empaqueta magic-tools-<version>.vsix
@@ -98,7 +98,7 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 ├─ src/net/                  red del host: DNS / DNS inverso / Whois / sonda MTR / descarga de páginas
 ├─ webview/                  frontend WebView (React + antd, compilado con Vite)
 │  ├─ src/shell/             shell: lista de herramientas / contenedor de paneles / tema antd / registro de herramientas
-│  ├─ src/App/               166 herramientas (migradas de magic-tools, un directorio por herramienta)
+│  ├─ src/App/               184 herramientas (migradas de magic-tools, un directorio por herramienta)
 │  ├─ src/lib/               utilidades compartidas (bytes / codificación / archivos / bignumber / cifrado simétrico)
 │  ├─ src/hook/              contextos de locale / tema (zh-CN · zh-TW · en; sigue el tema claro/oscuro de VS Code)
 │  └─ src/lib/vscode.ts      puente de mensajes WebView <-> host (guardar archivo / abrir enlace / red / estado)
@@ -156,8 +156,8 @@ Sitio en producción: <https://freewu.github.io/magic-tools-vscode/>
 
 - Se eliminaron las capacidades específicas de Tauri: `webview/src/lib/tauri.ts` es un shim fino, guardar archivos usa
   `showSaveDialog` del host (con descarga del navegador como alternativa) y abrir enlaces usa `vscode.env.openExternal`.
-- Se migraron 11 categorías con 166 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
-  La categoría "juegos" del proyecto original y el resto de herramientas de imagen no se migraron.
+- Se migraron 11 categorías con 184 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
+  La categoría "juegos" del proyecto original no se migró (la categoría de imagen está migrada por completo).
 - Las capacidades de red que el proyecto original implementa con comandos Rust de Tauri (DNS sin procesar / ICMP / Whois TCP /
   descarga de páginas sin CORS) se reimplementan en el host en `src/net/`; el webview envía
   "nombre de comando + argumentos" mediante `webview/src/lib/net-bridge.ts` (con los mismos nombres que los comandos de Tauri), por lo que
@@ -180,7 +180,7 @@ Sitio en producción: <https://freewu.github.io/magic-tools-vscode/>
 - Pequeños ajustes de tipos/compatibilidad (sin cambio de comportamiento): importación por defecto de `color-convert` en
   `ColorConvert` / `Color`, tipos con `export type` en `Hash/HmacHash/KeccakHash/SHA3Hash`, discriminante `r.ok === false`
   en `ComplementCalc`, anotación explícita `string[]` en `Unicode`, y `number | null` para la marca de tiempo interna de
-  `debounce` en `lib/index.ts` (requerido por `strictNullChecks`).
+  `debounce` en `lib/index.ts` (requerido por `strictNullChecks`). La migración de imagen también cambia `ImageColor` a importación por defecto de `color-convert` y añade tipos explícitos de array / `InputNumber` en `AppIconGenerator`, `ShieldBadgeGenerator` y `PlaceholderImage`.
 
 ## Licencia
 

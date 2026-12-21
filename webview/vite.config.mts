@@ -114,13 +114,51 @@ const vditorAssets = (): Plugin => {
   };
 };
 
+// ---------------- Shiki 语言按需加载表 (仅「代码截图」使用) ----------------
+// node_modules 位于 webview 目录之外, import.meta.glob 无法匹配到 root 外的文件;
+// 构建期扫描 @shikijs/langs 的导出并生成虚拟模块, 保留每个语言独立懒加载 chunk。
+const SHIKI_LANGS_ROOT = resolve(here('..'), 'node_modules/@shikijs/langs');
+const SHIKI_LANGS_DIR = join(SHIKI_LANGS_ROOT, 'dist');
+
+const shikiLangs = (): Plugin => {
+  const VIRTUAL_ID = 'virtual:shiki-lang-loaders';
+  const RESOLVED_ID = '\0' + VIRTUAL_ID;
+  return {
+    name: 'magictools-shiki-langs',
+    resolveId(id) {
+      if (id === VIRTUAL_ID) return RESOLVED_ID;
+    },
+    load(id) {
+      if (id !== RESOLVED_ID) return;
+      if (!existsSync(SHIKI_LANGS_DIR)) return 'export const LANG_LOADERS = {};';
+      const pkg = JSON.parse(readFileSync(join(SHIKI_LANGS_ROOT, 'package.json'), 'utf8')) as {
+        exports?: Record<string, string>;
+      };
+      const exported = new Set(
+        Object.keys(pkg.exports ?? {})
+          .filter((k) => k.startsWith('./'))
+          .map((k) => k.slice(2)),
+      );
+      const files = readdirSync(SHIKI_LANGS_DIR)
+        .filter((f) => f.endsWith('.mjs') && f !== 'index.mjs')
+        .filter((f) => exported.has(f.slice(0, -4)))
+        .sort();
+      const entries = files.map((f) => {
+        const lang = f.slice(0, -4);
+        return `  ${JSON.stringify('/' + f)}: () => import(${JSON.stringify('@shikijs/langs/' + lang)}),`;
+      });
+      return `export const LANG_LOADERS = {\n${entries.join('\n')}\n};\n`;
+    },
+  };
+};
+
 // Webview 前端构建: 产物 dist/webview/ (index.html + assets/ + vditor/)
 // - base './'  : 扩展用 asWebviewUri 重写相对路径, 不能是绝对路径
 // - target      : 现代 VSCode WebView (Chromium) 即可
 export default defineConfig({
   root: here('.'),
   base: './',
-  plugins: [react(), vditorAssets()],
+  plugins: [react(), vditorAssets(), shikiLangs()],
   // 浏览器调试: just dev-web → http://localhost:1212/?app=AESCrypto
   server: {
     port: 1212,

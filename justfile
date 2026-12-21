@@ -55,7 +55,7 @@ build-host:
 check:
     {{npm}} run typecheck
 
-# 冒烟测试: 用 jsdom 把 166 个工具页面 + 外壳各渲染一遍 (查导入/渲染错误)
+# 冒烟测试: 用 jsdom 把 184 个工具页面 + 外壳各渲染一遍 (查导入/渲染错误)
 test:
     {{npm}} run test
 

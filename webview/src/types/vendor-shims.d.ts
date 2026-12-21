@@ -95,3 +95,8 @@ declare module '@shikijs/themes/*' {
   const theme: any;
   export default theme;
 }
+
+// vite.config.mts 的 shikiLangs 插件生成的虚拟模块 (Shiki 语言按需加载表)
+declare module 'virtual:shiki-lang-loaders' {
+  export const LANG_LOADERS: Record<string, () => Promise<{ default?: unknown }>>;
+}

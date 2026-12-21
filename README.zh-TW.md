@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開發者的「瑞士刀」工具箱，將 [magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）中的
-**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十一類共 **166 個工具** 帶進了 VS Code。
+**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十一類共 **184 個工具** 帶進了 VS Code。
 
 > 官網（可搜尋工具清單 / 下載 .vsix）：<https://freewu.github.io/magic-tools-vscode/>
 
@@ -41,7 +41,7 @@
 | 加解密 | 23 | AES / DES / 3DES / RC2 / RC4 / SM2 / SM4 / SM9、雜湊、HMAC、bcrypt、JWT… |
 | 值計算 | 15 | CRC / BCC / LRC、補數、子網路、PPI、位元組容量、壓縮比、貸款… |
 | 格式化 | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG 格式化、Markdown 編輯器、Mermaid、心智圖… |
-| 圖片 | 1 | 像素畫 |
+| 圖片 | 19 | App Icon 產生、ICO 產生、GIF 產生 / 拆解、圖片調整 / 分割 / 浮水印、圖片取色 / 主題色、黑白化、負片、銳化、圖片轉 SVG、Base64 圖片、ASCII 圖片、佔位圖片、程式碼截圖、Shield Badge、像素畫… |
 | 產生器 | 14 | 二維碼 / 條碼、密碼、OTP、Cron、Mock 資料、Gitignore、數獨、習字帖… |
 | 網路工具 | 30 | 子網路計算、VLSM、CIDR 視覺化、VLAN 規劃、路由彙總、ACL 助手、封包標頭… |
 | 運維工具 | 20 | 設定產生器、Sysctl / Systemd / Fstab / sshd_config、SSH 金鑰、Umask、LVM / 配額 / 磁碟水位、lsblk 解析、dmesg 過濾、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
@@ -74,7 +74,7 @@ just dev-web     # 只執行前端, 瀏覽器開啟 http://localhost:1212/?app=A
 其他常用命令（`just --list` 查看全部）：
 
 ```bash
-just test            # 冒煙測試: 在 jsdom 中渲染全部 166 個工具 + 外殼
+just test            # 冒煙測試: 在 jsdom 中渲染全部 184 個工具 + 外殼
 just check           # TypeScript 類型檢查 (宿主 + WebView 兩套 tsconfig)
 just verify          # check + test + build + docs-check
 just package         # 封裝 magic-tools-<version>.vsix
@@ -97,7 +97,7 @@ just clean           # 清理 out/ dist/ *.vsix
 ├─ src/net/                  宿主網路能力: DNS / 反向解析 / Whois / MTR 探測 / 網頁擷取
 ├─ webview/                  WebView 前端 (React + antd, Vite 建置)
 │  ├─ src/shell/             外殼: 工具清單 / 面板容器 / antd 主題適配 / 工具註冊表
-│  ├─ src/App/               166 個工具 (遷移自 magic-tools, 每個目錄一個工具)
+│  ├─ src/App/               184 個工具 (遷移自 magic-tools, 每個目錄一個工具)
 │  ├─ src/lib/               共用工具庫 (位元組/編碼/檔案/bignumber/對稱加密)
 │  ├─ src/hook/              locale / theme context (簡體·繁體·英文 / 跟隨 VSCode 深淺色)
 │  └─ src/lib/vscode.ts      WebView <-> 宿主的訊息橋 (儲存檔案 / 開啟連結 / 網路命令 / 狀態)
@@ -155,7 +155,7 @@ just docs-serve    # 本機預覽 http://localhost:1313
 - 遷移時移除了 Tauri 相關能力：`webview/src/lib/tauri.ts` 變成薄殼，儲存檔案走宿主
   `showSaveDialog`，不可用時降級為瀏覽器下載；開啟連結走 `vscode.env.openExternal`。
 - 遷移了 `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`
-  十一類共 166 個工具；上游的「遊戲」類與其餘圖片類工具未遷移。
+  十一類共 184 個工具；上游的「遊戲」類工具未遷移（圖片類已全部遷移）。
 - 上游依賴 Tauri Rust 命令的網路能力（原始 DNS / ICMP / TCP Whois / 無 CORS 網頁擷取）在擴充功能中由宿主側
   `src/net/` 重新實作，webview 透過 `webview/src/lib/net-bridge.ts` 傳遞「命令名 + 參數」（與 Tauri 命令同名），
   因此 DNS 查詢、MTR、Whois、網頁 TDK、Sitemap 偵測在擴充功能中可正常使用：
@@ -172,7 +172,7 @@ just docs-serve    # 本機預覽 http://localhost:1313
 - 少量類型/相容性微調（不改行為）：`ColorConvert` / `Color` 的 `color-convert` 改為預設匯入、
   `Hash/HmacHash/KeccakHash/SHA3Hash` 的類型改為 `export type`、
   `ComplementCalc` 的判別式改為 `r.ok === false`、`Unicode` 的陣列明確標註 `string[]`、
-  `lib/index.ts` 的 `debounce` 內部時間戳標註為 `number | null`（`strictNullChecks` 下的收窄要求）。
+  `lib/index.ts` 的 `debounce` 內部時間戳標註為 `number | null`（`strictNullChecks` 下的收窄要求）；圖片類遷移同時把 `ImageColor` 的 `color-convert` 改為預設匯入，並為 `AppIconGenerator` / `ShieldBadgeGenerator` / `PlaceholderImage` 補充顯式類型。
 
 ## 授權
 
