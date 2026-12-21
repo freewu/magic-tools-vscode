@@ -87,7 +87,7 @@ just docs-serve      # vista previa local del sitio web en http://localhost:1313
 just clean           # limpia out/ dist/ *.vsix
 ```
 
-La versión se lee por defecto de `package.json`; se puede sobrescribir temporalmente con `VERSION=1.7.0 just package`.
+La versión se lee por defecto de `package.json`; se puede sobrescribir temporalmente con `VERSION=1.8.0 just package`.
 
 También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension Development Host)** en `.vscode/launch.json`, que ejecuta antes `npm run build`.
 
@@ -120,8 +120,8 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 `.github/workflows/release.yml` empaqueta y publica el `.vsix`:
 
 ```bash
-git tag v1.7.0            # la versión debe coincidir con package.json (si no, el workflow falla)
-git push origin v1.7.0
+git tag v1.8.0            # la versión debe coincidir con package.json (si no, el workflow falla)
+git push origin v1.8.0
 ```
 
 Al subir una etiqueta (o ejecutar manualmente **Release VSIX** en Actions indicando la versión) se hará automáticamente:

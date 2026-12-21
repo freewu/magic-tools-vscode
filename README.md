@@ -87,7 +87,7 @@ just docs-serve      # preview website at http://localhost:1313
 just clean           # remove out/ dist/ *.vsix
 ```
 
-The version defaults to `package.json`; override it with `VERSION=1.7.0 just package`.
+The version defaults to `package.json`; override it with `VERSION=1.8.0 just package`.
 
 You can also use the `.vscode/launch.json` configuration **Run Extension (Extension Development Host)**, which runs `npm run build` first.
 
@@ -120,8 +120,8 @@ You can also use the `.vscode/launch.json` configuration **Run Extension (Extens
 `.github/workflows/release.yml` packages and publishes the `.vsix`:
 
 ```bash
-git tag v1.7.0            # the version must match package.json (the workflow fails otherwise)
-git push origin v1.7.0
+git tag v1.8.0            # the version must match package.json (the workflow fails otherwise)
+git push origin v1.8.0
 ```
 
 Pushing a tag (or manually running **Release VSIX** in Actions with a version) will:

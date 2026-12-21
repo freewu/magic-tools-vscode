@@ -86,7 +86,7 @@ just docs-serve      # 本機預覽官網 http://localhost:1313
 just clean           # 清理 out/ dist/ *.vsix
 ```
 
-版本號預設讀取 `package.json`，可暫時覆蓋：`VERSION=1.7.0 just package`。
+版本號預設讀取 `package.json`，可暫時覆蓋：`VERSION=1.8.0 just package`。
 
 也可以在 VS Code 中除錯：於 `.vscode/launch.json` 選擇 **執行擴充功能 (擴充功能開發宿主)**，會自動先執行 `npm run build`。
 
@@ -119,8 +119,8 @@ just clean           # 清理 out/ dist/ *.vsix
 `.github/workflows/release.yml` 負責封裝並發布 `.vsix`：
 
 ```bash
-git tag v1.7.0            # 版本號必須與 package.json 一致 (不一致則 workflow 直接報錯)
-git push origin v1.7.0
+git tag v1.8.0            # 版本號必須與 package.json 一致 (不一致則 workflow 直接報錯)
+git push origin v1.8.0
 ```
 
 推送標籤（或在 Actions 中手動觸發 `Release VSIX` 並填入版本號）後會自動：
