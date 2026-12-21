@@ -2,8 +2,13 @@
   "name": "magic-tools-vscode",
   "displayName": "Magic Tools",
   "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
-  "version": "1.5.0",
-  "publisher": "freewu",
+  "version": "1.6.0",
+  "publisher": "bluefrog",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0B5FD0",
+    "theme": "dark"
+  },
   "license": "MIT",
   "engines": {
     "vscode": "^1.75.0"
@@ -84,6 +89,7 @@
     "package": "vsce package --no-dependencies",
     "dev:web": "vite --config webview/vite.config.mts",
     "test": "node scripts/smoke.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "preview": "vite preview --config webview/vite.config.mts",
     "publish": "vsce publish --no-dependencies",
     "docs:gen": "node scripts/gen-docs.mjs",

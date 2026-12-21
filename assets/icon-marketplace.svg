@@ -1,0 +1,22 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Marketplace 图标源文件 (128x128), 由 assets/icon.svg 的工具箱图形放大配色而来 -->
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="120" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4DA3FF"/>
+      <stop offset="1" stop-color="#0B5FD0"/>
+    </linearGradient>
+    <filter id="shadow" x="8" y="8" width="112" height="112" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#00265C" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <g filter="url(#shadow)" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 提手 -->
+    <path d="M48 47V41.5C48 37.9 50.9 35 54.5 35h19C77.1 35 80 37.9 80 41.5V47"/>
+    <!-- 箱体 -->
+    <rect x="27" y="47" width="74" height="48" rx="10"/>
+    <!-- 中间卡扣 / 分隔线 -->
+    <path d="M27 70h22v9h30v-9h22"/>
+  </g>
+</svg>

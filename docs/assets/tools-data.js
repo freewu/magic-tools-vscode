@@ -1,10 +1,10 @@
 // 由 scripts/gen-docs.mjs 生成, 请勿手改 (改动会被下次生成覆盖)
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 生成器 / 网络工具 / 站长工具 等 154 个工具, 左侧活动栏一键进入",
-  "publisher": "freewu",
-  "extensionId": "freewu.magic-tools-vscode",
+  "publisher": "bluefrog",
+  "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
   "total": 154,
@@ -844,8 +844,8 @@ window.MAGIC_TOOLS_DATA = {
     "repo": "https://github.com/freewu/magic-tools-vscode",
     "issues": "https://github.com/freewu/magic-tools-vscode/issues",
     "releases": "https://github.com/freewu/magic-tools-vscode/releases",
-    "marketplace": "https://marketplace.visualstudio.com/items?itemName=freewu.magic-tools-vscode",
-    "openVsx": "https://open-vsx.org/extension/freewu/magic-tools-vscode",
+    "marketplace": "https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode",
+    "openVsx": "https://open-vsx.org/extension/bluefrog/magic-tools-vscode",
     "upstream": "https://github.com/freewu/magic-tools",
     "site": "https://freewu.github.io/magic-tools-vscode/"
   }

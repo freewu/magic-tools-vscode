@@ -90,6 +90,10 @@ install-local: package
 publish: package
     {{npm}} run publish -- --packagePath {{vsix}}
 
+# 重新生成 README / Marketplace 截图 (assets/screenshots/*.png; 需先 build-web 与本地 Chrome)
+screenshots: build-web
+    {{npm}} run screenshots
+
 # 清理构建产物
 clean:
     {{npm}} run clean
