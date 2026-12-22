@@ -157,7 +157,7 @@ check(slideNodes[0]?.classList.contains('is-active'), '点击圆点后轮播未�
 
 // 界面截图展示: 页面引用的截图已同步到 docs/assets/screenshots/
 const shots = [...document.querySelectorAll('#screenshots .shot')];
-check(shots.length >= 16, '官网截图展示数量不足', String(shots.length));
+check(shots.length >= 21, '官网截图展示数量不足', String(shots.length));
 check(
   ![...document.querySelectorAll('#screenshots img, .carousel-slide img')].some((img) =>
     (img.getAttribute('src') ?? '').includes('01-tool-list'),

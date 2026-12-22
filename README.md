@@ -59,9 +59,13 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 | --- | --- |
 | ![SSH key generator](assets/screenshots/18-ssh-keygen.png) | ![CSS color picker](assets/screenshots/19-color.png) |
 
-| JWT codec |
+| JWT codec | Markdown editor |
+| --- | --- |
+| ![JWT codec](assets/screenshots/20-jwt-decoder.png) | ![Markdown editor](assets/screenshots/21-markdown-editor.png) |
+
+| HTML formatter |
 | --- |
-| ![JWT codec](assets/screenshots/20-jwt-decoder.png) |
+| ![HTML formatter](assets/screenshots/22-html-format.png) |
 
 
 ## Tool overview

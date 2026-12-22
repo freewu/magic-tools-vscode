@@ -259,6 +259,23 @@ const SHOTS = [
     `,
     waitFor: 'textarea[readonly]',
   },
+  {
+    file: '21-markdown-editor.png',
+    url: '/?app=MarkdownEditor',
+    width: 1280,
+    height: 800,
+    waitFor: '.md-preview',
+  },
+  {
+    file: '22-html-format.png',
+    url: '/?app=HtmlFormat',
+    width: 1280,
+    height: 800,
+    script: `
+      clickButton('载入示例');
+    `,
+    waitFor: 'textarea[readonly]',
+  },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

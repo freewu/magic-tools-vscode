@@ -133,6 +133,8 @@
     { file: '18-ssh-keygen.png', title: 'SSH 密钥生成', desc: '本地生成 SSH 公钥 / 私钥对' },
     { file: '19-color.png', title: 'CSS 配色', desc: '颜色格式转换、取色与配色预览' },
     { file: '20-jwt-decoder.png', title: 'JWT 编解码器', desc: '解析 JWT Header / Payload 与签发' },
+    { file: '21-markdown-editor.png', title: 'Markdown 编辑器', desc: 'Markdown 实时预览与 HTML 源码输出' },
+    { file: '22-html-format.png', title: 'HTML 格式化', desc: 'HTML 美化、压缩与 DOM 树查看' },
   ];  const shotSrc = (file) => `assets/screenshots/${file}`;
 
   // 首页整屏轮播图

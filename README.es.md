@@ -59,9 +59,13 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 | --- | --- |
 | ![Generador de claves SSH](assets/screenshots/18-ssh-keygen.png) | ![Selector de color CSS](assets/screenshots/19-color.png) |
 
-| Códec JWT |
+| Códec JWT | Editor Markdown |
+| --- | --- |
+| ![Códec JWT](assets/screenshots/20-jwt-decoder.png) | ![Editor Markdown](assets/screenshots/21-markdown-editor.png) |
+
+| Formateador HTML |
 | --- |
-| ![Códec JWT](assets/screenshots/20-jwt-decoder.png) |
+| ![Formateador HTML](assets/screenshots/22-html-format.png) |
 
 
 ## Descripción de herramientas
