@@ -184,6 +184,88 @@ const SHOTS = [
       clickButton('生成密码');
     `,
   },
+  {
+    file: '13-regex-tester.png',
+    url: '/?app=RegexTester',
+    width: 1280,
+    height: 800,
+    script: `
+      clickButton('填入示例');
+      setValue(document.querySelector('input[placeholder^="输入正则表达式"]'), '^1[3-9]\\\\d{9}$');
+    `,
+    waitFor: '.ant-tag',
+  },
+  {
+    file: '14-sql-formatter.png',
+    url: '/?app=SQLFormatter',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(
+        document.querySelectorAll('textarea')[0],
+        'SELECT u.id, u.name, o.order_no, o.amount FROM users u INNER JOIN orders o ON u.id = o.user_id WHERE o.status = \\'paid\\' AND o.created_at >= \\'2026-01-01\\' ORDER BY o.created_at DESC LIMIT 20;'
+      );
+    `,
+  },
+  {
+    file: '15-mermaid.png',
+    url: '/?app=MermaidEditor',
+    width: 1280,
+    height: 800,
+    waitFor: '.mmd-preview svg',
+  },
+  {
+    file: '16-user-agent.png',
+    url: '/?app=UserAgentParser',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(
+        document.querySelector('textarea'),
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0'
+      );
+    `,
+  },
+  {
+    file: '17-barcode.png',
+    url: '/?app=BarcodeGenerator',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(document.querySelector('input[maxlength="200"]'), '6901028040479');
+    `,
+    waitFor: '#barcodebox canvas',
+  },
+  {
+    file: '18-ssh-keygen.png',
+    url: '/?app=SSHKeyGen',
+    width: 1280,
+    height: 800,
+    script: `
+      clickButton('生成密钥对');
+    `,
+    waitFor: 'textarea[readonly]',
+  },
+  {
+    file: '19-color.png',
+    url: '/?app=Color',
+    width: 1280,
+    height: 800,
+  },
+  {
+    file: '20-jwt-decoder.png',
+    url: '/?app=JWTDecoder',
+    width: 1280,
+    height: 800,
+    waitBeforeScript: 'textarea',
+    script: `
+      setValue(
+        document.querySelector('textarea'),
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ik1hZ2ljIFRvb2xzIiwicm9sZSI6ImRldmVsb3BlciIsImlhdCI6MTcxNzI0NTAwMCwiZXhwIjoxNzE3MjQ4NjAwfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+      );
+    `,
+    waitFor: 'textarea[readonly]',
+  },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -367,7 +449,7 @@ const PAGE_HELPERS = `
 `;
 
 async function capture(cdp, port, shot) {
-  const { file, url, width, height, script, extraCss, waitFor } = shot;
+  const { file, url, width, height, script, extraCss, waitFor, waitBeforeScript } = shot;
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width,
     height,
@@ -401,6 +483,7 @@ async function capture(cdp, port, shot) {
   await sleep(400);
   // 脚本执行前重新注入 helpers (导航后上下文重置)
   await cdp.evaluate(`(() => { ${PAGE_HELPERS} })()`);
+  if (shot.waitBeforeScript) await cdp.waitFor(shot.waitBeforeScript);
   if (script) {
     await cdp.evaluate(`(() => { ${script} })()`);
     await sleep(600);

@@ -46,6 +46,23 @@
 | --- | --- |
 | ![Cron 規則產生](assets/screenshots/11-cron-rules.png) | ![密碼產生](assets/screenshots/12-password-generator.png) |
 
+| 正規表示式測試 | SQL 格式化 |
+| --- | --- |
+| ![正規表示式測試](assets/screenshots/13-regex-tester.png) | ![SQL 格式化](assets/screenshots/14-sql-formatter.png) |
+
+| Mermaid 編輯器 | User-Agent 解析 |
+| --- | --- |
+| ![Mermaid 編輯器](assets/screenshots/15-mermaid.png) | ![User-Agent 解析](assets/screenshots/16-user-agent.png) |
+
+| 條碼產生 | SSH 金鑰產生 |
+| --- | --- |
+| ![條碼產生](assets/screenshots/17-barcode.png) | ![SSH 金鑰產生](assets/screenshots/18-ssh-keygen.png) |
+
+| CSS 配色 | JWT 編解碼器 |
+| --- | --- |
+| ![CSS 配色](assets/screenshots/19-color.png) | ![JWT 編解碼器](assets/screenshots/20-jwt-decoder.png) |
+
+
 ## 工具一覽
 
 | 分類 | 數量 | 範例 |

@@ -47,6 +47,23 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 | --- | --- |
 | ![Generador de reglas Cron](assets/screenshots/11-cron-rules.png) | ![Generador de contraseñas](assets/screenshots/12-password-generator.png) |
 
+| Probador de expresiones regulares | Formateador SQL |
+| --- | --- |
+| ![Probador de expresiones regulares](assets/screenshots/13-regex-tester.png) | ![Formateador SQL](assets/screenshots/14-sql-formatter.png) |
+
+| Editor Mermaid | Analizador de User-Agent |
+| --- | --- |
+| ![Editor Mermaid](assets/screenshots/15-mermaid.png) | ![Analizador de User-Agent](assets/screenshots/16-user-agent.png) |
+
+| Generador de códigos de barras | Generador de claves SSH |
+| --- | --- |
+| ![Generador de códigos de barras](assets/screenshots/17-barcode.png) | ![Generador de claves SSH](assets/screenshots/18-ssh-keygen.png) |
+
+| Selector de color CSS | Códec JWT |
+| --- | --- |
+| ![Selector de color CSS](assets/screenshots/19-color.png) | ![Códec JWT](assets/screenshots/20-jwt-decoder.png) |
+
+
 ## Descripción de herramientas
 
 | Categoría | Cantidad | Ejemplos |

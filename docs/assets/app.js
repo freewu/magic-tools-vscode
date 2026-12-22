@@ -110,6 +110,202 @@
     });
   }
 
+  // ---------------------------------------------------------- 截图 / 轮播
+
+  // 截图清单: 01 为侧边栏竖图 (仅用于画廊), 其余为 1280x800 工具面板截图 (用于首页轮播 + 画廊)
+  const SHOTS = [
+    { file: '01-tool-list.png', title: '工具列表（侧边栏）', portrait: true },
+    { file: '02-aes-crypto.png', title: 'AES 加解密' },
+    { file: '03-json-formatter.png', title: 'JSON 格式化' },
+    { file: '04-qrcode-generator.png', title: '二维码生成' },
+    { file: '05-timestamp.png', title: '时间戳转换' },
+    { file: '06-subnet-calculator.png', title: 'IP 子网计算器' },
+    { file: '07-base64.png', title: 'Base64 编解码' },
+    { file: '08-hash.png', title: 'Hash 值计算' },
+    { file: '09-number-convert.png', title: '进制转换' },
+    { file: '10-chmod.png', title: 'Chmod 权限' },
+    { file: '11-cron-rules.png', title: 'Cron 规则生成' },
+    { file: '12-password-generator.png', title: '密码生成' },
+    { file: '13-regex-tester.png', title: '正则测试' },
+    { file: '14-sql-formatter.png', title: 'SQL 格式化' },
+    { file: '15-mermaid.png', title: 'Mermaid 编辑器' },
+    { file: '16-user-agent.png', title: 'User-Agent 解析' },
+    { file: '17-barcode.png', title: '条形码生成' },
+    { file: '18-ssh-keygen.png', title: 'SSH 密钥生成' },
+    { file: '19-color.png', title: 'CSS 配色' },
+    { file: '20-jwt-decoder.png', title: 'JWT 编解码器' },
+  ];
+  const shotSrc = (file) => `assets/screenshots/${file}`;
+
+  // 首页整屏轮播图
+  const carousel = $('#home');
+  const slidesHost = $('#carousel-slides');
+  const dotsHost = $('#carousel-dots');
+
+  if (carousel && slidesHost && dotsHost) {
+    const slidesData = SHOTS.filter((shot) => !shot.portrait);
+    const total = slidesData.length;
+    const prefersReduced = window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+    const INTERVAL = 5000;
+
+    const slides = slidesData.map((shot, index) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${index + 1} / ${total}：${shot.title}`);
+
+      const img = document.createElement('img');
+      img.src = shotSrc(shot.file);
+      img.alt = `Magic Tools ${shot.title} 界面截图`;
+      img.width = 1280;
+      img.height = 800;
+      if (index > 0) img.loading = 'lazy';
+      slide.append(img);
+      return slide;
+    });
+    slidesHost.replaceChildren(...slides);
+
+    const captionIndex = $('#carousel-index');
+    const captionTitle = $('#carousel-title');
+    const captionTotal = $('#carousel-total');
+    if (captionTotal) captionTotal.textContent = String(total);
+
+    let current = 0;
+    let timer = 0;
+
+    const go = (index) => {
+      current = ((index % total) + total) % total;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+      if (captionIndex) captionIndex.textContent = String(current + 1).padStart(2, '0');
+      if (captionTitle) captionTitle.textContent = slidesData[current].title;
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = 0;
+      }
+    };
+
+    const start = () => {
+      stop();
+      if (prefersReduced) return;
+      timer = setInterval(() => go(current + 1), INTERVAL);
+    };
+
+    const dots = slidesData.map((shot, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `切换到第 ${index + 1} 张：${shot.title}`);
+      dot.addEventListener('click', () => {
+        go(index);
+        start();
+      });
+      return dot;
+    });
+    dotsHost.replaceChildren(...dots);
+
+    $('#carousel-prev')?.addEventListener('click', () => {
+      go(current - 1);
+      start();
+    });
+    $('#carousel-next')?.addEventListener('click', () => {
+      go(current + 1);
+      start();
+    });
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(current - 1);
+        start();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(current + 1);
+        start();
+      }
+    });
+
+    // 触屏 / 鼠标拖拽切图
+    let pointerStartX = null;
+    carousel.addEventListener('pointerdown', (event) => {
+      pointerStartX = event.clientX;
+    });
+    carousel.addEventListener('pointerup', (event) => {
+      if (pointerStartX === null) return;
+      const delta = event.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(delta) > 40) {
+        go(current + (delta < 0 ? 1 : -1));
+        start();
+      }
+    });
+    carousel.addEventListener('pointercancel', () => {
+      pointerStartX = null;
+    });
+
+    // 悬停 / 聚焦 / 标签页不可见时暂停轮播
+    carousel.addEventListener('pointerenter', stop);
+    carousel.addEventListener('pointerleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => {
+      if (!carousel.contains(event.relatedTarget)) start();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    go(0);
+    start();
+  }
+
+  // 全部截图画廊
+  const galleryHost = $('#shots-grid');
+  if (galleryHost) {
+    const figures = SHOTS.map((shot) => {
+      const figure = document.createElement('figure');
+      figure.className = `shot${shot.portrait ? ' shot-sidebar' : ''}`;
+
+      const link = document.createElement('a');
+      link.href = shotSrc(shot.file);
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      const img = document.createElement('img');
+      img.src = shotSrc(shot.file);
+      img.alt = `Magic Tools ${shot.title} 界面截图`;
+      img.loading = 'lazy';
+      img.width = shot.portrait ? 380 : 1280;
+      img.height = shot.portrait ? 860 : 800;
+      link.append(img);
+
+      const caption = document.createElement('figcaption');
+      caption.textContent = shot.title;
+
+      figure.append(link, caption);
+      return figure;
+    });
+    galleryHost.replaceChildren(...figures);
+
+    const shotCount = $('#shots-count');
+    if (shotCount) shotCount.textContent = String(SHOTS.length);
+  }
+
   // ---------------------------------------------------------------- 工具列表
 
   const grid = $('#tools-grid');

@@ -78,259 +78,87 @@
     </header>
 
     <main id="top">
-      <!-- ------------------------------------------------------------------ hero -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="pill">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>v<span data-version>1.8.0</span> · <span data-total>202</span> 个工具 · MIT</span>
-            </p>
-            <h1>开发者工具箱，<br />就在 VS Code 侧边栏</h1>
-            <p class="lede">
-              把 <strong>类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它</strong>
-              等十一类共 <span data-total>202</span> 个常用工具搬进编辑器：点图标即开，用完即走，
-              全部计算在本地完成，不联网、不上传数据。
-            </p>
+      <!-- -------------------------------------------------------- hero carousel -->
+      <section
+        id="home"
+        class="hero-carousel"
+        aria-roledescription="carousel"
+        aria-label="界面截图轮播"
+        tabindex="0"
+      >
+        <div class="carousel-slides" id="carousel-slides"></div>
+        <div class="carousel-shade" aria-hidden="true"></div>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" id="hero-marketplace" href="#" rel="noopener">
-                安装到 VS Code
-              </a>
-              <a class="btn btn-outline" id="hero-vsix" href="#" rel="noopener">下载 .vsix</a>
-              <button class="btn btn-outline" type="button" data-copy="code --install-extension bluefrog.magic-tools-vscode">
-                复制安装命令
-              </button>
-            </div>
+        <div class="container carousel-copy">
+          <p class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>v<span data-version>1.8.0</span> · <span data-total>202</span> 个工具 · MIT</span>
+          </p>
+          <h1>开发者工具箱，<br />就在 VS Code 侧边栏</h1>
+          <p class="lede">
+            把 <strong>类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它</strong>
+            等十一类共 <span data-total>202</span> 个常用工具搬进编辑器：点图标即开，用完即走，
+            全部计算在本地完成，不联网、不上传数据。
+          </p>
 
-            <ul class="hero-meta">
-              <li>11 类 <span data-total>202</span> 个工具</li>
-              <li>可搜索 / 可折叠分组</li>
-              <li>跟随编辑器深浅色</li>
-              <li>简体 · 繁体 · English</li>
-            </ul>
-
-            <p class="marketplace-url muted small">
-              VS Code Marketplace：
-              <a
-                id="hero-marketplace-url"
-                href="https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode"
-                rel="noopener"
-                >https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode</a
-              >
-            </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-marketplace" href="#" rel="noopener">
+              安装到 VS Code
+            </a>
+            <a class="btn btn-outline" id="hero-vsix" href="#" rel="noopener">下载 .vsix</a>
+            <button class="btn btn-outline" type="button" data-copy="code --install-extension bluefrog.magic-tools-vscode">
+              复制安装命令
+            </button>
           </div>
 
-          <!-- 用纯 CSS 画一个 VS Code 窗口示意，避免仓库塞截图二进制 -->
-          <div class="mock" aria-hidden="true">
-            <div class="mock-titlebar">
-              <span class="mock-dots"><i></i><i></i><i></i></span>
-              <span class="mock-title">magic-tools — Visual Studio Code</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-rail">
-                <span class="mock-rail-item is-active"></span>
-                <span class="mock-rail-item"></span>
-                <span class="mock-rail-item"></span>
-              </div>
-              <div class="mock-sidebar">
-                <div class="mock-search">搜索工具…</div>
-                <div class="mock-group">
-                  <span class="mock-group-title">类型转换</span><span class="mock-count">21</span>
-                </div>
-                <div class="mock-item is-current">进制转换</div>
-                <div class="mock-item">时间戳转换</div>
-                <div class="mock-item">单位换算</div>
-                <div class="mock-group">
-                  <span class="mock-group-title">加解密</span><span class="mock-count">23</span>
-                </div>
-                <div class="mock-item">AES 加解密</div>
-                <div class="mock-item">哈希计算</div>
-                <div class="mock-group">
-                  <span class="mock-group-title">格式化</span><span class="mock-count">12</span>
-                </div>
-                <div class="mock-item">JSON 格式化</div>
-                <div class="mock-item">SQL 格式化</div>
-              </div>
-              <div class="mock-panel">
-                <div class="mock-tabs"><span class="mock-tab is-active">JSON 格式化</span></div>
-                <div class="mock-editor">
-                  <span class="ln">1</span><span class="tok-punc">{</span><br />
-                  <span class="ln">2</span><span class="tok-key">"name"</span
-                  ><span class="tok-punc">:</span> <span class="tok-str">"magic-tools"</span
-                  ><span class="tok-punc">,</span><br />
-                  <span class="ln">3</span><span class="tok-key">"tools"</span
-                  ><span class="tok-punc">:</span> <span class="tok-num">202</span
-                  ><span class="tok-punc">,</span><br />
-                  <span class="ln">4</span><span class="tok-key">"offline"</span
-                  ><span class="tok-punc">:</span> <span class="tok-bool">true</span><br />
-                  <span class="ln">5</span><span class="tok-punc">}</span>
-                </div>
-              </div>
+          <p class="marketplace-url muted small">
+            VS Code Marketplace：
+            <a
+              id="hero-marketplace-url"
+              href="https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode"
+              rel="noopener"
+              >https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode</a
+            >
+          </p>
+
+          <ul class="hero-meta">
+            <li>11 类 <span data-total>202</span> 个工具</li>
+            <li>可搜索 / 可折叠分组</li>
+            <li>跟随编辑器深浅色</li>
+            <li>简体 · 繁体 · English</li>
+          </ul>
+        </div>
+
+        <div class="carousel-bar">
+          <div class="container carousel-bar-inner">
+            <p class="carousel-caption">
+              <span class="carousel-counter"><span id="carousel-index">01</span> / <span id="carousel-total">19</span></span>
+              <span id="carousel-title">AES 加解密</span>
+            </p>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="切换截图"></div>
+            <div class="carousel-arrows">
+              <button class="carousel-arrow" id="carousel-prev" type="button" aria-label="上一张截图">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <button class="carousel-arrow" id="carousel-next" type="button" aria-label="下一张截图">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ----------------------------------------------------------- screenshots -->
-      <section id="screenshots" class="section">
+      <section id="screenshots" class="section section-alt">
         <div class="container">
           <header class="section-head">
-            <h2>界面截图</h2>
+            <h2>全部界面截图</h2>
             <p>
-              全部界面跟随 VS Code 主题与语言，深浅色自动同步；点击图片可查看原图。
+              共 <span id="shots-count">20</span> 张真实界面截图，覆盖类型转换、加解密、格式化、网络工具、运维工具等主要分类；全部界面跟随 VS Code 主题与语言，点击图片可查看原图。
             </p>
           </header>
 
-          <div class="shots-feature">
-            <figure class="shot shot-sidebar">
-              <a href="assets/screenshots/01-tool-list.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/01-tool-list.png"
-                  width="380"
-                  height="860"
-                  loading="lazy"
-                  alt="Magic Tools 工具列表侧边栏截图"
-                />
-              </a>
-              <figcaption>工具列表（侧边栏，可搜索 / 分类折叠）</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/02-aes-crypto.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/02-aes-crypto.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="AES 加解密工具截图"
-                />
-              </a>
-              <figcaption>AES 加解密（编辑器区独立面板）</figcaption>
-            </figure>
-          </div>
-
-          <div class="shots-grid">
-            <figure class="shot">
-              <a href="assets/screenshots/03-json-formatter.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/03-json-formatter.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="JSON 格式化工具截图"
-                />
-              </a>
-              <figcaption>JSON 格式化</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/04-qrcode-generator.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/04-qrcode-generator.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="二维码生成工具截图"
-                />
-              </a>
-              <figcaption>二维码生成</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/05-timestamp.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/05-timestamp.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="时间戳转换工具截图"
-                />
-              </a>
-              <figcaption>时间戳转换</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/06-subnet-calculator.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/06-subnet-calculator.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="IP 子网计算器工具截图"
-                />
-              </a>
-              <figcaption>IP 子网计算器</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/07-base64.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/07-base64.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="Base64 编解码工具截图"
-                />
-              </a>
-              <figcaption>Base64 编解码</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/08-hash.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/08-hash.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="Hash 值计算工具截图"
-                />
-              </a>
-              <figcaption>Hash 值计算（MD5 / SHA / SM3 等）</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/09-number-convert.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/09-number-convert.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="进制转换工具截图"
-                />
-              </a>
-              <figcaption>进制转换</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/10-chmod.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/10-chmod.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="Chmod 权限工具截图"
-                />
-              </a>
-              <figcaption>Chmod 权限</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/11-cron-rules.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/11-cron-rules.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="Cron 规则生成工具截图"
-                />
-              </a>
-              <figcaption>Cron 规则生成</figcaption>
-            </figure>
-            <figure class="shot">
-              <a href="assets/screenshots/12-password-generator.png" target="_blank" rel="noopener">
-                <img
-                  src="assets/screenshots/12-password-generator.png"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  alt="密码生成工具截图"
-                />
-              </a>
-              <figcaption>密码生成与强度检测</figcaption>
-            </figure>
-          </div>
+          <div id="shots-grid" class="shots-grid"></div>
         </div>
       </section>
 

@@ -46,6 +46,23 @@
 | --- | --- |
 | ![Cron ルール生成](assets/screenshots/11-cron-rules.png) | ![パスワード生成](assets/screenshots/12-password-generator.png) |
 
+| 正規表現テスター | SQL フォーマッター |
+| --- | --- |
+| ![正規表現テスター](assets/screenshots/13-regex-tester.png) | ![SQL フォーマッター](assets/screenshots/14-sql-formatter.png) |
+
+| Mermaid エディター | User-Agent パーサー |
+| --- | --- |
+| ![Mermaid エディター](assets/screenshots/15-mermaid.png) | ![User-Agent パーサー](assets/screenshots/16-user-agent.png) |
+
+| バーコード生成 | SSH 鍵生成 |
+| --- | --- |
+| ![バーコード生成](assets/screenshots/17-barcode.png) | ![SSH 鍵生成](assets/screenshots/18-ssh-keygen.png) |
+
+| CSS カラーピッカー | JWT コーデック |
+| --- | --- |
+| ![CSS カラーピッカー](assets/screenshots/19-color.png) | ![JWT コーデック](assets/screenshots/20-jwt-decoder.png) |
+
+
 ## ツール一覧
 
 | カテゴリー | 数 | 例 |

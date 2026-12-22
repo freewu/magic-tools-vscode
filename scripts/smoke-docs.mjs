@@ -129,9 +129,35 @@ check(
   `期望 ${activeTypes.length}, 实际 ${catBlocks.length}`,
 );
 
+// 首页整屏轮播图
+const slideNodes = [...document.querySelectorAll('#carousel-slides .carousel-slide')];
+check(slideNodes.length >= 10, '首页轮播截图数量不足', String(slideNodes.length));
+check(
+  slideNodes.filter((node) => node.classList.contains('is-active')).length === 1,
+  '轮播初始应只有 1 张激活',
+);
+const dots = [...document.querySelectorAll('#carousel-dots .carousel-dot')];
+check(dots.length === slideNodes.length, '轮播圆点数量与截图不一致', `${dots.length}/${slideNodes.length}`);
+for (const node of slideNodes) {
+  const src = node.querySelector('img')?.getAttribute('src') ?? '';
+  check(src.startsWith('assets/screenshots/'), '轮播截图路径不正确', src);
+  if (src) check(existsSync(resolve(root, 'docs', src)), '轮播截图文件缺失', src);
+}
+const firstCaption = document.getElementById('carousel-title')?.textContent;
+document
+  .getElementById('carousel-next')
+  ?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check(slideNodes[1]?.classList.contains('is-active'), '点击下一张后轮播未切换');
+check(
+  document.getElementById('carousel-title')?.textContent !== firstCaption,
+  '切换后轮播标题未更新',
+);
+dots[0]?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check(slideNodes[0]?.classList.contains('is-active'), '点击圆点后轮播未回到第一张');
+
 // 界面截图展示: 页面引用的截图已同步到 docs/assets/screenshots/
 const shots = [...document.querySelectorAll('#screenshots .shot')];
-check(shots.length >= 6, '官网截图展示数量不足', String(shots.length));
+check(shots.length >= 16, '官网截图展示数量不足', String(shots.length));
 for (const shot of shots) {
   const img = shot.querySelector('img');
   const src = img?.getAttribute('src') ?? '';

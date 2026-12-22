@@ -47,6 +47,23 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 | --- | --- |
 | ![Cron rule generator](assets/screenshots/11-cron-rules.png) | ![Password generator](assets/screenshots/12-password-generator.png) |
 
+| Regex tester | SQL formatter |
+| --- | --- |
+| ![Regex tester](assets/screenshots/13-regex-tester.png) | ![SQL formatter](assets/screenshots/14-sql-formatter.png) |
+
+| Mermaid editor | User-Agent parser |
+| --- | --- |
+| ![Mermaid editor](assets/screenshots/15-mermaid.png) | ![User-Agent parser](assets/screenshots/16-user-agent.png) |
+
+| Barcode generator | SSH key generator |
+| --- | --- |
+| ![Barcode generator](assets/screenshots/17-barcode.png) | ![SSH key generator](assets/screenshots/18-ssh-keygen.png) |
+
+| CSS color picker | JWT codec |
+| --- | --- |
+| ![CSS color picker](assets/screenshots/19-color.png) | ![JWT codec](assets/screenshots/20-jwt-decoder.png) |
+
+
 ## Tool overview
 
 | Category | Count | Examples |
