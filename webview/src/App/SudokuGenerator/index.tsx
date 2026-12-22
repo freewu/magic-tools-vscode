@@ -1,16 +1,16 @@
-// 数独生成器: 4 / 6 / 9 宫格 · 高/中/低三档难度 · A4 排版打印 (答案红色)
+// 数独生成器: 4 / 6 / 9 宫格 · 高/中/低三档难度 · A4 排版导出图片 (答案红色)
 import { Button, Divider, Input, InputNumber, Segmented, Space, Switch, Tag, Typography, message, theme } from 'antd';
-import { PrinterOutlined, ReloadOutlined } from '@ant-design/icons';
+import { PictureOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocale } from '../../hook/locale-context';
-import { printHtml } from '../../lib/print';
+import { savePagesAsPng } from '../../lib/sheet-image';
 import { sd, sdT } from './lang';
 import {
   DIFFICULTIES, GRID_SIZES, PAGES_DEFAULT, PAGES_MAX, PAGES_MIN, PER_PAGE, PRINT_MODES, TITLE_DEFAULT,
   difficultyLabel, sizeLabel, type Difficulty, type GridSize, type PrintMode,
 } from './data';
 import {
-  SHEET_CSS, SHEET_PREVIEW_CSS, buildSheetHtml, buildSheetPages, cellMm, generatePuzzles, getDefaultDifficulty, getDefaultMode,
+  SHEET_PREVIEW_CSS, buildSheetPages, cellMm, generatePuzzles, getDefaultDifficulty, getDefaultMode,
   getDefaultPages, getDefaultSize, gridSideMm, randomSeed, type Puzzle, type SheetOptions, type SheetText,
 } from './lib';
 import SudokuGeneratorIntro from './intro';
@@ -43,6 +43,7 @@ const SudokuGenerator: React.FC = () => {
   const [ seed, setSeed ] = useState<number>(() => randomSeed());
   const [ puzzles, setPuzzles ] = useState<Puzzle[]>([]);
   const [ busy, setBusy ] = useState(false);
+  const [ saving, setSaving ] = useState(false);
   const [ ms, setMs ] = useState(0);
 
   const count = pages * PER_PAGE[size];
@@ -62,7 +63,7 @@ const SudokuGenerator: React.FC = () => {
     return () => { cancelled = true; clearTimeout(timer); };
   }, [ size, difficulty, count, seed ]);
 
-  /** 打印文案 (按当前语言组装, 传给 lib 生成 HTML) */
+  /** 版式文案 (按当前语言组装, 传给 lib 生成 HTML) */
   const text: SheetText = useMemo(() => ({
     size: t(sizeLabel(size)),
     difficulty: t(difficultyLabel(difficulty)),
@@ -84,11 +85,25 @@ const SudokuGenerator: React.FC = () => {
     return { min: Math.min(...list), max: Math.max(...list) };
   }, [ puzzles ]);
 
-  const onPrint = () => {
-    if (puzzles.length === 0) return;
-    const ok = printHtml(buildSheetHtml(sheet), { title: title || TITLE_DEFAULT, css: SHEET_CSS });
-    if (!ok) message.error(t('打印失败: 当前环境不支持打印'));
-    else message.success(t('已打开打印对话框, 选择打印机即可打印'));
+  const onSaveImage = async () => {
+    if (puzzles.length === 0 || saving) return;
+    setSaving(true);
+    try {
+      const { saved, canceled } = await savePagesAsPng(previewPages, {
+        fileName: `${title || TITLE_DEFAULT}-${today()}`,
+      });
+      if (saved === 0) {
+        message.error(t('保存图片失败: 当前环境不支持保存文件'));
+      } else if (canceled) {
+        message.info(tT('已保存 {n} 张图片 (已取消剩余页)', { n: saved }));
+      } else {
+        message.success(tT('已保存 {n} 张图片', { n: saved }));
+      }
+    } catch (err) {
+      message.error(tT('保存图片失败: {msg}', { msg: err instanceof Error ? err.message : String(err) }));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const statTag = (label: string, value: string) => (
@@ -113,8 +128,15 @@ const SudokuGenerator: React.FC = () => {
           >
             { t('重新生成') }
           </Button>
-          <Button size="small" type="primary" icon={ <PrinterOutlined /> } onClick={ onPrint } disabled={ puzzles.length === 0 }>
-            { t('打印') }
+          <Button
+            size="small"
+            type="primary"
+            icon={ <PictureOutlined /> }
+            loading={ saving }
+            onClick={ onSaveImage }
+            disabled={ puzzles.length === 0 }
+          >
+            { t('保存为图片') }
           </Button>
         </Space>
         <Space wrap>
@@ -162,7 +184,7 @@ const SudokuGenerator: React.FC = () => {
         </div>
 
         <div style={ { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' } }>
-          <Text style={ { width: 96, flex: '0 0 auto' } }>{ t('打印内容') }</Text>
+          <Text style={ { width: 96, flex: '0 0 auto' } }>{ t('页面内容') }</Text>
           <Segmented
             value={ mode }
             onChange={ (v) => setMode(v as PrintMode) }
@@ -188,13 +210,13 @@ const SudokuGenerator: React.FC = () => {
         </div>
 
         <Text type="secondary" style={ { fontSize: 12 } }>
-          { t('浏览器/WebView 打印时可选择打印机, 也可「另存为 PDF」') }
+          { t('保存为图片: 每页导出一张 PNG 图片 (A4 比例), 多页时逐页保存') }
           { ` · ` }
           { tT('宫格 {side}mm · 单格 {cell}mm', { side: gridSideMm(size), cell: cellMm(size) }) }
         </Text>
       </div>
 
-      <Divider style={ { margin: '12px 0' } }>{ t('打印预览 (A4)') }</Divider>
+      <Divider style={ { margin: '12px 0' } }>{ t('预览 (A4)') }</Divider>
 
       <div style={ { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' } }>
         { previewPages.map((html, i) => (

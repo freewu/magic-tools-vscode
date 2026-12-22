@@ -9,17 +9,17 @@ export default {
 const rows: Record<string, [string, string]> = {
   // 工具栏 / 设置
   '重新生成': ['重新產生', 'Regenerate'],
-  '打印': ['列印', 'Print'],
+  '保存为图片': ['儲存為圖片', 'Save as image'],
   '生成中…': ['產生中…', 'Generating…'],
   '数独设置': ['數獨設定', 'Sudoku settings'],
-  '打印预览 (A4)': ['列印預覽 (A4)', 'Print preview (A4)'],
+  '预览 (A4)': ['預覽 (A4)', 'Preview (A4)'],
   '宫格': ['宮格', 'Grid'],
   '难度': ['難度', 'Difficulty'],
   '高': ['高', 'Hard'],
   '中': ['中', 'Medium'],
   '低': ['低', 'Easy'],
   '页数': ['頁數', 'Pages'],
-  '打印内容': ['列印內容', 'Print content'],
+  '页面内容': ['頁面內容', 'Page content'],
   '仅题目': ['僅題目', 'Puzzle only'],
   '仅答案 (红色)': ['僅答案 (紅色)', 'Answers only (red)'],
   '题目 + 答案': ['題目 + 答案', 'Puzzle + answers'],
@@ -29,7 +29,7 @@ const rows: Record<string, [string, string]> = {
   '4 宫格': ['4 宮格', '4×4'],
   '6 宫格': ['6 宮格', '6×6'],
   '9 宫格': ['9 宮格', '9×9'],
-  // 打印文案 (进入打印页 HTML)
+  // 版式文案 (进入导出页 HTML)
   '答案': ['答案', 'Answers'],
   '第 {n} 题': ['第 {n} 題', 'Puzzle {n}'],
   '姓名: ____________ 日期: ____________ 用时: ______ 分': [
@@ -45,11 +45,16 @@ const rows: Record<string, [string, string]> = {
   '每页 {n} 题': ['每頁 {n} 題', '{n} per page'],
   '提示数 {a} ~ {b}': ['提示數 {a} ~ {b}', '{a} ~ {b} clues'],
   '生成用时 {ms} ms': ['產生用時 {ms} ms', 'Generated in {ms} ms'],
-  '已打开打印对话框, 选择打印机即可打印': ['已開啟列印對話框, 選擇印表機即可列印', 'Print dialog opened — choose your printer'],
-  '打印失败: 当前环境不支持打印': ['列印失敗: 目前環境不支援列印', 'Print failed: printing is not supported here'],
+  '已保存 {n} 张图片': ['已儲存 {n} 張圖片', 'Saved {n} image(s)'],
+  '已保存 {n} 张图片 (已取消剩余页)': ['已儲存 {n} 張圖片 (已取消剩餘頁)', 'Saved {n} image(s) (remaining pages canceled)'],
+  '保存图片失败: 当前环境不支持保存文件': ['儲存圖片失敗: 目前環境不支援儲存檔案', 'Save failed: saving files is not supported here'],
+  '保存图片失败: {msg}': ['儲存圖片失敗: {msg}', 'Save failed: {msg}'],
+  '保存为图片: 每页导出一张 PNG 图片 (A4 比例), 多页时逐页保存': [
+    '儲存為圖片: 每頁匯出一張 PNG 圖片 (A4 比例), 多頁時逐頁儲存',
+    'Save as image: one PNG per page (A4 ratio), saved page by page when there are several',
+  ],
   '红色数字为答案, 黑色为题目原有提示数': ['紅色數字為答案, 黑色為題目原有提示數', 'Red digits are the answers, black digits are the given clues'],
   '所有题目均为唯一解; 提示数越少难度越高': ['所有題目均為唯一解; 提示數越少難度越高', 'Every puzzle has a unique solution; fewer clues means higher difficulty'],
-  '浏览器/WebView 打印时可选择打印机, 也可「另存为 PDF」': ['瀏覽器/WebView 列印時可選擇印表機, 也可「另存為 PDF」', 'In the print dialog you can pick a printer, or save as PDF'],
   '数独生成器说明': ['數獨產生器說明', 'About the Sudoku generator'],
 };
 

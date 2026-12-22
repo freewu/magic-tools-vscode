@@ -1,9 +1,9 @@
-// 字帖生成器: 米字格 / 田字格 / 回宫格 / 作文格 · 多字体 · A4 打印
+// 字帖生成器: 米字格 / 田字格 / 回宫格 / 作文格 · 多字体 · A4 导出图片
 import { Button, Divider, Input, InputNumber, Segmented, Select, Space, Switch, Tag, Typography, Upload, message, theme } from 'antd';
-import { DeleteOutlined, PrinterOutlined, UploadOutlined } from '@ant-design/icons';
+import { DeleteOutlined, PictureOutlined, UploadOutlined } from '@ant-design/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocale } from '../../hook/locale-context';
-import { printHtml } from '../../lib/print';
+import { savePagesAsPng } from '../../lib/sheet-image';
 import { cb, cbT } from './lang';
 import {
   COLS_DEFAULT, COLS_MAX, COLS_MIN, CONTENT_MODES, CONTENT_MODE_LABEL, CUSTOM_FAMILY, FONTS, FONT_ACCEPT,
@@ -13,7 +13,7 @@ import {
   type ContentMode, type GridStyle, type LineColor,
 } from './data';
 import {
-  buildSheetCss, buildSheetHtml, buildSheetPages, buildSheetPreviewCss, cellSizeMm, cellsPerPage, defaultGridOf, fillChars,
+  buildSheetPages, buildSheetPreviewCss, cellSizeMm, cellsPerPage, defaultGridOf, fillChars,
   fillCharsByRow, fontFamilyOf, fontStack, getDefaultByRow, getDefaultCols, getDefaultFont, getDefaultGap,
   getDefaultLine, getDefaultLoop, getDefaultMode, getDefaultPages, getDefaultRows, getDefaultStyle, getDefaultText,
   measureInkOffsets, splitChars, totalCells,
@@ -56,6 +56,7 @@ const CopybookGenerator: React.FC = () => {
   const [ showMeta, setShowMeta ] = useState(true);
   const [ custom, setCustom ] = useState<{ name: string; data: string } | null>(null);
   const [ fontTick, setFontTick ] = useState(0);
+  const [ saving, setSaving ] = useState(false);
 
   const per = cellsPerPage(cols, rows);
   const chars = useMemo(() => splitChars(text), [ text ]);
@@ -89,7 +90,7 @@ const CopybookGenerator: React.FC = () => {
     return measureInkOffsets(fontStack(font, custom !== null), all, custom ? fontTick : 0);
   }, [ font, custom, filled, fontTick ]);
 
-  /** 打印文案 (按当前语言组装) */
+  /** 版式文案 (按当前语言组装) */
   const sheetText: CopybookText = useMemo(() => ({
     styleName: t(GRID_STYLE_LABEL[style]),
     fontName: custom ? custom.name : t(font),
@@ -97,7 +98,6 @@ const CopybookGenerator: React.FC = () => {
     footer: t('第 {a} / {b} 页 · {d}'),
   }), [ locale, style, font, custom ]);
 
-  const css = useMemo(() => buildSheetCss(custom), [ custom ]);
   const previewCss = useMemo(() => buildSheetPreviewCss(custom), [ custom ]);
 
   const options = useMemo(() => ({
@@ -143,10 +143,25 @@ const CopybookGenerator: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const onPrint = () => {
-    const ok = printHtml(buildSheetHtml(options), { title: title || TITLE_DEFAULT, css });
-    if (!ok) message.error(t('打印失败: 当前环境不支持打印'));
-    else message.success(t('已打开打印对话框, 选择打印机即可打印'));
+  const onSaveImage = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const { saved, canceled } = await savePagesAsPng(previewPages, {
+        fileName: `${title || TITLE_DEFAULT}-${today()}`,
+      });
+      if (saved === 0) {
+        message.error(t('保存图片失败: 当前环境不支持保存文件'));
+      } else if (canceled) {
+        message.info(tT('已保存 {n} 张图片 (已取消剩余页)', { n: saved }));
+      } else {
+        message.success(tT('已保存 {n} 张图片', { n: saved }));
+      }
+    } catch (err) {
+      message.error(tT('保存图片失败: {msg}', { msg: err instanceof Error ? err.message : String(err) }));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const statTag = (label: string, value: string) => (
@@ -163,7 +178,9 @@ const CopybookGenerator: React.FC = () => {
       {/* 顶部操作栏 */}
       <div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 8 } }>
         <Space wrap>
-          <Button size="small" type="primary" icon={ <PrinterOutlined /> } onClick={ onPrint }>{ t('打印 A4') }</Button>
+          <Button size="small" type="primary" icon={ <PictureOutlined /> } loading={ saving } onClick={ onSaveImage }>
+            { t('保存为图片') }
+          </Button>
         </Space>
         <Space wrap>
           { statTag(t('格子样式'), t(GRID_STYLE_LABEL[style])) }
@@ -317,7 +334,7 @@ const CopybookGenerator: React.FC = () => {
         </div>
       </div>
 
-      <Divider style={ { margin: '12px 0' } }>{ t('打印预览 (A4)') }</Divider>
+      <Divider style={ { margin: '12px 0' } }>{ t('预览 (A4)') }</Divider>
 
       <div style={ { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' } }>
         { previewPages.map((html, i) => (

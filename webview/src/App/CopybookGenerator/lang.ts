@@ -8,9 +8,9 @@ export default {
 // 界面文案词条 (zh 短语即 key; 缺 zh-CN 时回退原文)
 const rows: Record<string, [string, string]> = {
   // 工具栏 / 设置
-  '打印 A4': ['列印 A4', 'Print A4'],
+  '保存为图片': ['儲存為圖片', 'Save as image'],
   '字帖设置': ['字帖設定', 'Copybook settings'],
-  '打印预览 (A4)': ['列印預覽 (A4)', 'Print preview (A4)'],
+  '预览 (A4)': ['預覽 (A4)', 'Preview (A4)'],
   '格子样式': ['格子樣式', 'Grid style'],
   '字体': ['字型', 'Font'],
   '上传字体': ['上傳字型', 'Upload font'],
@@ -48,15 +48,17 @@ const rows: Record<string, [string, string]> = {
   '黑字': ['黑字', 'Ink'],
   '首字示范': ['首字示範', 'First char only'],
   '空白格': ['空白格', 'Blank'],
-  // 打印文案 (进入打印页 HTML)
+  // 版式文案 (进入导出页 HTML)
   '姓名: ________ 日期: ________': ['姓名: ________ 日期: ________', 'Name: ________ Date: ________'],
   '第 {a} / {b} 页 · {d}': ['第 {a} / {b} 頁 · {d}', 'Page {a} / {b} · {d}'],
   // 状态 / 统计
   '每格 {cell}mm · 每页 {n} 格': ['每格 {cell}mm · 每頁 {n} 格', '{cell}mm per cell · {n} per page'],
   '共 {n} 格 · {c} 字': ['共 {n} 格 · {c} 字', '{n} cells · {c} characters'],
   '不循环: {f} 格有字': ['不循環: {f} 格有字', 'no repeat: {f} cells filled'],
-  '已打开打印对话框, 选择打印机即可打印': ['已開啟列印對話框, 選擇印表機即可列印', 'Print dialog opened — choose your printer'],
-  '打印失败: 当前环境不支持打印': ['列印失敗: 目前環境不支援列印', 'Print failed: printing is not supported here'],
+  '已保存 {n} 张图片': ['已儲存 {n} 張圖片', 'Saved {n} image(s)'],
+  '已保存 {n} 张图片 (已取消剩余页)': ['已儲存 {n} 張圖片 (已取消剩餘頁)', 'Saved {n} image(s) (remaining pages canceled)'],
+  '保存图片失败: 当前环境不支持保存文件': ['儲存圖片失敗: 目前環境不支援儲存檔案', 'Save failed: saving files is not supported here'],
+  '保存图片失败: {msg}': ['儲存圖片失敗: {msg}', 'Save failed: {msg}'],
   '字体文件过大 (上限 12MB)': ['字型檔案過大 (上限 12MB)', 'Font file is too large (12MB limit)'],
   '字体读取失败': ['字型讀取失敗', 'Failed to read the font file'],
   '已载入自定义字体: {name}': ['已載入自訂字型: {name}', 'Custom font loaded: {name}'],
