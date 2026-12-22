@@ -60,6 +60,8 @@ const RouteDraw: React.FC = () => {
               <div style={{
                 border: `2px solid ${i === 1 && lookup.matched ? '#52c41a' : '#1677ff'}`,
                 background: i === 1 && lookup.matched ? '#f6ffed' : '#e6f4ff',
+                // 浅色底固定配深色文字: 深色主题下继承 --vscode-editor-foreground 会变成浅色, 导致文字看不清
+                color: '#1f1f1f',
                 borderRadius: 6,
                 padding: '8px 12px',
                 fontFamily: 'monospace',
