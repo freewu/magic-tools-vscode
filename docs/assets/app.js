@@ -112,9 +112,8 @@
 
   // ---------------------------------------------------------- 截图 / 轮播
 
-  // 截图清单: 01 为侧边栏竖图 (仅用于画廊), 其余为 1280x800 工具面板截图 (用于首页轮播 + 画廊)
+  // 截图清单: 1280x800 工具面板截图 (用于首页轮播 + 画廊)
   const SHOTS = [
-    { file: '01-tool-list.png', title: '工具列表（侧边栏）', portrait: true },
     { file: '02-aes-crypto.png', title: 'AES 加解密', desc: '对称加密 / 解密，支持多种模式与填充' },
     { file: '03-json-formatter.png', title: 'JSON 格式化', desc: '格式化、压缩、校验与树形查看' },
     { file: '04-qrcode-generator.png', title: '二维码生成', desc: '文本 / 链接快速生成二维码并下载' },

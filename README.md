@@ -23,45 +23,45 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 
 ## Screenshots
 
-| Tool browser | AES encryption |
+| AES encryption | JSON formatter |
 | --- | --- |
-| ![Tool browser](assets/screenshots/01-tool-list.png) | ![AES encryption](assets/screenshots/02-aes-crypto.png) |
+| ![AES encryption](assets/screenshots/02-aes-crypto.png) | ![JSON formatter](assets/screenshots/03-json-formatter.png) |
 
-| JSON formatter | QR code generator |
+| QR code generator | Timestamp converter |
 | --- | --- |
-| ![JSON formatter](assets/screenshots/03-json-formatter.png) | ![QR code generator](assets/screenshots/04-qrcode-generator.png) |
+| ![QR code generator](assets/screenshots/04-qrcode-generator.png) | ![Timestamp converter](assets/screenshots/05-timestamp.png) |
 
-| Timestamp converter | Subnet calculator |
+| Subnet calculator | Base64 codec |
 | --- | --- |
-| ![Timestamp converter](assets/screenshots/05-timestamp.png) | ![Subnet calculator](assets/screenshots/06-subnet-calculator.png) |
+| ![Subnet calculator](assets/screenshots/06-subnet-calculator.png) | ![Base64 codec](assets/screenshots/07-base64.png) |
 
-| Base64 codec | Hash calculator |
+| Hash calculator | Number base converter |
 | --- | --- |
-| ![Base64 codec](assets/screenshots/07-base64.png) | ![Hash calculator](assets/screenshots/08-hash.png) |
+| ![Hash calculator](assets/screenshots/08-hash.png) | ![Number base converter](assets/screenshots/09-number-convert.png) |
 
-| Number base converter | Chmod permissions |
+| Chmod permissions | Cron rule generator |
 | --- | --- |
-| ![Number base converter](assets/screenshots/09-number-convert.png) | ![Chmod permissions](assets/screenshots/10-chmod.png) |
+| ![Chmod permissions](assets/screenshots/10-chmod.png) | ![Cron rule generator](assets/screenshots/11-cron-rules.png) |
 
-| Cron rule generator | Password generator |
+| Password generator | Regex tester |
 | --- | --- |
-| ![Cron rule generator](assets/screenshots/11-cron-rules.png) | ![Password generator](assets/screenshots/12-password-generator.png) |
+| ![Password generator](assets/screenshots/12-password-generator.png) | ![Regex tester](assets/screenshots/13-regex-tester.png) |
 
-| Regex tester | SQL formatter |
+| SQL formatter | Mermaid editor |
 | --- | --- |
-| ![Regex tester](assets/screenshots/13-regex-tester.png) | ![SQL formatter](assets/screenshots/14-sql-formatter.png) |
+| ![SQL formatter](assets/screenshots/14-sql-formatter.png) | ![Mermaid editor](assets/screenshots/15-mermaid.png) |
 
-| Mermaid editor | User-Agent parser |
+| User-Agent parser | Barcode generator |
 | --- | --- |
-| ![Mermaid editor](assets/screenshots/15-mermaid.png) | ![User-Agent parser](assets/screenshots/16-user-agent.png) |
+| ![User-Agent parser](assets/screenshots/16-user-agent.png) | ![Barcode generator](assets/screenshots/17-barcode.png) |
 
-| Barcode generator | SSH key generator |
+| SSH key generator | CSS color picker |
 | --- | --- |
-| ![Barcode generator](assets/screenshots/17-barcode.png) | ![SSH key generator](assets/screenshots/18-ssh-keygen.png) |
+| ![SSH key generator](assets/screenshots/18-ssh-keygen.png) | ![CSS color picker](assets/screenshots/19-color.png) |
 
-| CSS color picker | JWT codec |
-| --- | --- |
-| ![CSS color picker](assets/screenshots/19-color.png) | ![JWT codec](assets/screenshots/20-jwt-decoder.png) |
+| JWT codec |
+| --- |
+| ![JWT codec](assets/screenshots/20-jwt-decoder.png) |
 
 
 ## Tool overview

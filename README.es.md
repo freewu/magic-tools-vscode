@@ -23,45 +23,45 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 
 ## Capturas de pantalla
 
-| Lista de herramientas | Cifrado AES |
+| Cifrado AES | Formateador JSON |
 | --- | --- |
-| ![Lista de herramientas](assets/screenshots/01-tool-list.png) | ![Cifrado AES](assets/screenshots/02-aes-crypto.png) |
+| ![Cifrado AES](assets/screenshots/02-aes-crypto.png) | ![Formateador JSON](assets/screenshots/03-json-formatter.png) |
 
-| Formateador JSON | Generador de códigos QR |
+| Generador de códigos QR | Conversor de timestamp |
 | --- | --- |
-| ![Formateador JSON](assets/screenshots/03-json-formatter.png) | ![Generador de códigos QR](assets/screenshots/04-qrcode-generator.png) |
+| ![Generador de códigos QR](assets/screenshots/04-qrcode-generator.png) | ![Conversor de timestamp](assets/screenshots/05-timestamp.png) |
 
-| Conversor de timestamp | Calculadora de subredes |
+| Calculadora de subredes | Códec Base64 |
 | --- | --- |
-| ![Conversor de timestamp](assets/screenshots/05-timestamp.png) | ![Calculadora de subredes](assets/screenshots/06-subnet-calculator.png) |
+| ![Calculadora de subredes](assets/screenshots/06-subnet-calculator.png) | ![Códec Base64](assets/screenshots/07-base64.png) |
 
-| Códec Base64 | Calculadora de hash |
+| Calculadora de hash | Conversor de bases numéricas |
 | --- | --- |
-| ![Códec Base64](assets/screenshots/07-base64.png) | ![Calculadora de hash](assets/screenshots/08-hash.png) |
+| ![Calculadora de hash](assets/screenshots/08-hash.png) | ![Conversor de bases numéricas](assets/screenshots/09-number-convert.png) |
 
-| Conversor de bases numéricas | Permisos Chmod |
+| Permisos Chmod | Generador de reglas Cron |
 | --- | --- |
-| ![Conversor de bases numéricas](assets/screenshots/09-number-convert.png) | ![Permisos Chmod](assets/screenshots/10-chmod.png) |
+| ![Permisos Chmod](assets/screenshots/10-chmod.png) | ![Generador de reglas Cron](assets/screenshots/11-cron-rules.png) |
 
-| Generador de reglas Cron | Generador de contraseñas |
+| Generador de contraseñas | Probador de expresiones regulares |
 | --- | --- |
-| ![Generador de reglas Cron](assets/screenshots/11-cron-rules.png) | ![Generador de contraseñas](assets/screenshots/12-password-generator.png) |
+| ![Generador de contraseñas](assets/screenshots/12-password-generator.png) | ![Probador de expresiones regulares](assets/screenshots/13-regex-tester.png) |
 
-| Probador de expresiones regulares | Formateador SQL |
+| Formateador SQL | Editor Mermaid |
 | --- | --- |
-| ![Probador de expresiones regulares](assets/screenshots/13-regex-tester.png) | ![Formateador SQL](assets/screenshots/14-sql-formatter.png) |
+| ![Formateador SQL](assets/screenshots/14-sql-formatter.png) | ![Editor Mermaid](assets/screenshots/15-mermaid.png) |
 
-| Editor Mermaid | Analizador de User-Agent |
+| Analizador de User-Agent | Generador de códigos de barras |
 | --- | --- |
-| ![Editor Mermaid](assets/screenshots/15-mermaid.png) | ![Analizador de User-Agent](assets/screenshots/16-user-agent.png) |
+| ![Analizador de User-Agent](assets/screenshots/16-user-agent.png) | ![Generador de códigos de barras](assets/screenshots/17-barcode.png) |
 
-| Generador de códigos de barras | Generador de claves SSH |
+| Generador de claves SSH | Selector de color CSS |
 | --- | --- |
-| ![Generador de códigos de barras](assets/screenshots/17-barcode.png) | ![Generador de claves SSH](assets/screenshots/18-ssh-keygen.png) |
+| ![Generador de claves SSH](assets/screenshots/18-ssh-keygen.png) | ![Selector de color CSS](assets/screenshots/19-color.png) |
 
-| Selector de color CSS | Códec JWT |
-| --- | --- |
-| ![Selector de color CSS](assets/screenshots/19-color.png) | ![Códec JWT](assets/screenshots/20-jwt-decoder.png) |
+| Códec JWT |
+| --- |
+| ![Códec JWT](assets/screenshots/20-jwt-decoder.png) |
 
 
 ## Descripción de herramientas

@@ -64,13 +64,6 @@ html, body { background: var(--vscode-editor-background); }
 
 const SHOTS = [
   {
-    file: '01-tool-list.png',
-    url: '/',
-    width: 380,
-    height: 860,
-    extraCss: 'body { background: var(--vscode-sideBar-background) !important; }',
-  },
-  {
     file: '02-aes-crypto.png',
     url: '/?app=AESCrypto',
     width: 1280,
