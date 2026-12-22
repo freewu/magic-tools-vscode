@@ -86,54 +86,59 @@
         aria-label="界面截图轮播"
         tabindex="0"
       >
-        <div class="carousel-slides" id="carousel-slides"></div>
-        <div class="carousel-shade" aria-hidden="true"></div>
-
-        <div class="container carousel-copy">
-          <p class="pill">
-            <span class="pill-dot" aria-hidden="true"></span>
-            <span>v<span data-version>1.8.0</span> · <span data-total>202</span> 个工具 · MIT</span>
-          </p>
-          <h1>开发者工具箱，<br />就在 VS Code 侧边栏</h1>
-          <p class="lede">
-            把 <strong>类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它</strong>
-            等十一类共 <span data-total>202</span> 个常用工具搬进编辑器：点图标即开，用完即走，
-            全部计算在本地完成，不联网、不上传数据。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-marketplace" href="#" rel="noopener">
-              安装到 VS Code
-            </a>
-            <a class="btn btn-outline" id="hero-vsix" href="#" rel="noopener">下载 .vsix</a>
-            <button class="btn btn-outline" type="button" data-copy="code --install-extension bluefrog.magic-tools-vscode">
-              复制安装命令
-            </button>
+        <div class="container carousel-head">
+          <div class="carousel-head-copy">
+            <p class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>v<span data-version>1.8.0</span> · <span data-total>202</span> 个工具 · MIT</span>
+            </p>
+            <h1>开发者工具箱，就在 VS Code 侧边栏</h1>
+            <p class="lede">
+              把十一类共 <span data-total>202</span> 个常用开发工具搬进编辑器：点图标即开，用完即走，全部计算在本地完成，不联网、不上传数据。
+            </p>
+            <ul class="hero-meta">
+              <li>11 类 <span data-total>202</span> 个工具</li>
+              <li>可搜索 / 可折叠分组</li>
+              <li>跟随编辑器深浅色</li>
+              <li>简体 · 繁体 · English</li>
+            </ul>
           </div>
 
-          <p class="marketplace-url muted small">
-            VS Code Marketplace：
-            <a
-              id="hero-marketplace-url"
-              href="https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode"
-              rel="noopener"
-              >https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode</a
-            >
-          </p>
+          <div class="carousel-head-side">
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="hero-marketplace" href="#" rel="noopener">
+                安装到 VS Code
+              </a>
+              <a class="btn btn-outline" id="hero-vsix" href="#" rel="noopener">下载 .vsix</a>
+              <button class="btn btn-outline" type="button" data-copy="code --install-extension bluefrog.magic-tools-vscode">
+                复制安装命令
+              </button>
+            </div>
 
-          <ul class="hero-meta">
-            <li>11 类 <span data-total>202</span> 个工具</li>
-            <li>可搜索 / 可折叠分组</li>
-            <li>跟随编辑器深浅色</li>
-            <li>简体 · 繁体 · English</li>
-          </ul>
+            <p class="marketplace-url muted small">
+              VS Code Marketplace：
+              <a
+                id="hero-marketplace-url"
+                href="https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode"
+                rel="noopener"
+                >https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode</a
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="carousel-stage">
+          <div class="carousel-slides" id="carousel-slides"></div>
         </div>
 
         <div class="carousel-bar">
           <div class="container carousel-bar-inner">
             <p class="carousel-caption">
               <span class="carousel-counter"><span id="carousel-index">01</span> / <span id="carousel-total">19</span></span>
-              <span id="carousel-title">AES 加解密</span>
+              <span class="carousel-text">
+                <span id="carousel-title">AES 加解密</span>
+                <span class="carousel-desc" id="carousel-desc"></span>
+              </span>
             </p>
             <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="切换截图"></div>
             <div class="carousel-arrows">

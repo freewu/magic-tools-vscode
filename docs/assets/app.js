@@ -115,27 +115,26 @@
   // 截图清单: 01 为侧边栏竖图 (仅用于画廊), 其余为 1280x800 工具面板截图 (用于首页轮播 + 画廊)
   const SHOTS = [
     { file: '01-tool-list.png', title: '工具列表（侧边栏）', portrait: true },
-    { file: '02-aes-crypto.png', title: 'AES 加解密' },
-    { file: '03-json-formatter.png', title: 'JSON 格式化' },
-    { file: '04-qrcode-generator.png', title: '二维码生成' },
-    { file: '05-timestamp.png', title: '时间戳转换' },
-    { file: '06-subnet-calculator.png', title: 'IP 子网计算器' },
-    { file: '07-base64.png', title: 'Base64 编解码' },
-    { file: '08-hash.png', title: 'Hash 值计算' },
-    { file: '09-number-convert.png', title: '进制转换' },
-    { file: '10-chmod.png', title: 'Chmod 权限' },
-    { file: '11-cron-rules.png', title: 'Cron 规则生成' },
-    { file: '12-password-generator.png', title: '密码生成' },
-    { file: '13-regex-tester.png', title: '正则测试' },
-    { file: '14-sql-formatter.png', title: 'SQL 格式化' },
-    { file: '15-mermaid.png', title: 'Mermaid 编辑器' },
-    { file: '16-user-agent.png', title: 'User-Agent 解析' },
-    { file: '17-barcode.png', title: '条形码生成' },
-    { file: '18-ssh-keygen.png', title: 'SSH 密钥生成' },
-    { file: '19-color.png', title: 'CSS 配色' },
-    { file: '20-jwt-decoder.png', title: 'JWT 编解码器' },
-  ];
-  const shotSrc = (file) => `assets/screenshots/${file}`;
+    { file: '02-aes-crypto.png', title: 'AES 加解密', desc: '对称加密 / 解密，支持多种模式与填充' },
+    { file: '03-json-formatter.png', title: 'JSON 格式化', desc: '格式化、压缩、校验与树形查看' },
+    { file: '04-qrcode-generator.png', title: '二维码生成', desc: '文本 / 链接快速生成二维码并下载' },
+    { file: '05-timestamp.png', title: '时间戳转换', desc: '秒 / 毫秒时间戳与日期互转' },
+    { file: '06-subnet-calculator.png', title: 'IP 子网计算器', desc: 'CIDR 网段划分与可用地址计算' },
+    { file: '07-base64.png', title: 'Base64 编解码', desc: '文本与文件 Base64 编码解码' },
+    { file: '08-hash.png', title: 'Hash 值计算', desc: 'MD5 / SHA / HMAC 等摘要计算' },
+    { file: '09-number-convert.png', title: '进制转换', desc: '二 / 八 / 十 / 十六进制互转' },
+    { file: '10-chmod.png', title: 'Chmod 权限', desc: '八进制与符号权限互相转换' },
+    { file: '11-cron-rules.png', title: 'Cron 规则生成', desc: '可视化配置 Cron 表达式与执行时间预览' },
+    { file: '12-password-generator.png', title: '密码生成', desc: '可配置字符集与长度的随机密码' },
+    { file: '13-regex-tester.png', title: '正则测试', desc: '实时匹配高亮与分组结果查看' },
+    { file: '14-sql-formatter.png', title: 'SQL 格式化', desc: 'SQL 语句美化、压缩与方言切换' },
+    { file: '15-mermaid.png', title: 'Mermaid 编辑器', desc: '流程图 / 时序图即时预览与导出' },
+    { file: '16-user-agent.png', title: 'User-Agent 解析', desc: '解析浏览器 / 系统 / 设备信息' },
+    { file: '17-barcode.png', title: '条形码生成', desc: '多格式条形码生成与下载' },
+    { file: '18-ssh-keygen.png', title: 'SSH 密钥生成', desc: '本地生成 SSH 公钥 / 私钥对' },
+    { file: '19-color.png', title: 'CSS 配色', desc: '颜色格式转换、取色与配色预览' },
+    { file: '20-jwt-decoder.png', title: 'JWT 编解码器', desc: '解析 JWT Header / Payload 与签发' },
+  ];  const shotSrc = (file) => `assets/screenshots/${file}`;
 
   // 首页整屏轮播图
   const carousel = $('#home');
@@ -155,7 +154,7 @@
       slide.className = 'carousel-slide';
       slide.setAttribute('role', 'group');
       slide.setAttribute('aria-roledescription', 'slide');
-      slide.setAttribute('aria-label', `${index + 1} / ${total}：${shot.title}`);
+      slide.setAttribute('aria-label', `${index + 1} / ${total}：${shot.title}${shot.desc ? ' — ' + shot.desc : ''}`);
 
       const img = document.createElement('img');
       img.src = shotSrc(shot.file);
@@ -170,6 +169,7 @@
 
     const captionIndex = $('#carousel-index');
     const captionTitle = $('#carousel-title');
+    const captionDesc = $('#carousel-desc');
     const captionTotal = $('#carousel-total');
     if (captionTotal) captionTotal.textContent = String(total);
 
@@ -190,6 +190,7 @@
       });
       if (captionIndex) captionIndex.textContent = String(current + 1).padStart(2, '0');
       if (captionTitle) captionTitle.textContent = slidesData[current].title;
+      if (captionDesc) captionDesc.textContent = slidesData[current].desc ?? '';
     };
 
     const stop = () => {
