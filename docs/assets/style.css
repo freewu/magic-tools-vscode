@@ -1021,9 +1021,72 @@ tbody tr:last-child td {
   color: var(--text-muted);
 }
 
+/* --------------------------------------------------------------- screenshots */
+
+.marketplace-url {
+  margin: 14px 0 0;
+  word-break: break-all;
+}
+
+.shots-feature {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.shot {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.shot a {
+  display: block;
+  line-height: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1e1e1e;
+  transition: transform 0.25s ease;
+}
+
+.shot a:hover img {
+  transform: scale(1.015);
+}
+
+.shot figcaption {
+  padding: 9px 14px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
 /* ---------------------------------------------------------------- responsive */
 
 @media (max-width: 940px) {
+  .shots-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-sidebar {
+    max-width: 320px;
+  }
   .hero-inner {
     grid-template-columns: 1fr;
   }

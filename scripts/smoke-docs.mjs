@@ -9,6 +9,7 @@
 //
 // 用法: node scripts/smoke-docs.mjs   (CI 与 `just docs-serve` 之前都会跑)
 
+import { existsSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -128,10 +129,25 @@ check(
   `期望 ${activeTypes.length}, 实际 ${catBlocks.length}`,
 );
 
+// 界面截图展示: 页面引用的截图已同步到 docs/assets/screenshots/
+const shots = [...document.querySelectorAll('#screenshots .shot')];
+check(shots.length >= 6, '官网截图展示数量不足', String(shots.length));
+for (const shot of shots) {
+  const img = shot.querySelector('img');
+  const src = img?.getAttribute('src') ?? '';
+  check(src.startsWith('assets/screenshots/'), '截图路径不正确', src);
+  if (src) {
+    check(existsSync(resolve(root, 'docs', src)), '截图文件缺失', src);
+  }
+  check(Boolean(shot.querySelector('figcaption')?.textContent?.trim()), '截图缺少说明文字', src);
+}
+
 // 外链
 const linkExpect = {
   'hero-marketplace': data?.links?.marketplace,
+  'hero-marketplace-url': data?.links?.marketplace,
   'hero-vsix': data?.links?.releases,
+  'install-marketplace-url': data?.links?.marketplace,
   'install-openvsx': data?.links?.openVsx,
   'footer-repo': data?.links?.repo,
 };

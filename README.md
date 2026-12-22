@@ -12,6 +12,8 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 [magic-tools](https://github.com/freewu/magic-tools) (the Tauri + React desktop app) —
 **type conversion / encoding & decoding / cryptography / value calculation / formatting / image / generators / network tools / ops tools / webmaster tools / misc** — right into VS Code.
 
+> VS Code Marketplace: <https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
+>
 > Website (searchable tool list / `.vsix` downloads): <https://freewu.github.io/magic-tools-vscode/>
 
 - A **Magic Tools** icon in the activity bar opens the tool browser (searchable, grouped by category)
@@ -32,6 +34,18 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 | Timestamp converter | Subnet calculator |
 | --- | --- |
 | ![Timestamp converter](assets/screenshots/05-timestamp.png) | ![Subnet calculator](assets/screenshots/06-subnet-calculator.png) |
+
+| Base64 codec | Hash calculator |
+| --- | --- |
+| ![Base64 codec](assets/screenshots/07-base64.png) | ![Hash calculator](assets/screenshots/08-hash.png) |
+
+| Number base converter | Chmod permissions |
+| --- | --- |
+| ![Number base converter](assets/screenshots/09-number-convert.png) | ![Chmod permissions](assets/screenshots/10-chmod.png) |
+
+| Cron rule generator | Password generator |
+| --- | --- |
+| ![Cron rule generator](assets/screenshots/11-cron-rules.png) | ![Password generator](assets/screenshots/12-password-generator.png) |
 
 ## Tool overview
 

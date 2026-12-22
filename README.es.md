@@ -12,6 +12,8 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 [magic-tools](https://github.com/freewu/magic-tools) (la versión de escritorio Tauri + React) —
 **conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / herramientas de red / herramientas de operaciones / herramientas para webmasters / otros** — directamente dentro de VS Code.
 
+> VS Code Marketplace: <https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
+>
 > Sitio web (lista de herramientas con búsqueda / descarga de .vsix): <https://freewu.github.io/magic-tools-vscode/>
 
 - Un icono **Magic Tools** en la barra de actividades abre el navegador de herramientas (con búsqueda y agrupadas por categoría)
@@ -32,6 +34,18 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 | Conversor de timestamp | Calculadora de subredes |
 | --- | --- |
 | ![Conversor de timestamp](assets/screenshots/05-timestamp.png) | ![Calculadora de subredes](assets/screenshots/06-subnet-calculator.png) |
+
+| Códec Base64 | Calculadora de hash |
+| --- | --- |
+| ![Códec Base64](assets/screenshots/07-base64.png) | ![Calculadora de hash](assets/screenshots/08-hash.png) |
+
+| Conversor de bases numéricas | Permisos Chmod |
+| --- | --- |
+| ![Conversor de bases numéricas](assets/screenshots/09-number-convert.png) | ![Permisos Chmod](assets/screenshots/10-chmod.png) |
+
+| Generador de reglas Cron | Generador de contraseñas |
+| --- | --- |
+| ![Generador de reglas Cron](assets/screenshots/11-cron-rules.png) | ![Generador de contraseñas](assets/screenshots/12-password-generator.png) |
 
 ## Descripción de herramientas
 

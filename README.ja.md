@@ -11,6 +11,8 @@
 開発者向けの「スイスアーミーナイフ」ツールボックスです。[magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）の
 **型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 11 カテゴリー、計 **202 個のツール** を VS Code に持ち込みました。
 
+> VS Code Marketplace：<https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
+>
 > 公式サイト（ツール一覧の検索 / .vsix のダウンロード）：<https://freewu.github.io/magic-tools-vscode/>
 
 - アクティビティバーに **Magic Tools** アイコンが追加され、クリックするとツール一覧が開きます（検索可能・カテゴリー別）
@@ -31,6 +33,18 @@
 | タイムスタンプ変換 | サブネット計算機 |
 | --- | --- |
 | ![タイムスタンプ変換](assets/screenshots/05-timestamp.png) | ![サブネット計算機](assets/screenshots/06-subnet-calculator.png) |
+
+| Base64 エンコード・デコード | ハッシュ計算 |
+| --- | --- |
+| ![Base64 エンコード・デコード](assets/screenshots/07-base64.png) | ![ハッシュ計算](assets/screenshots/08-hash.png) |
+
+| 基数変換 | Chmod パーミッション |
+| --- | --- |
+| ![基数変換](assets/screenshots/09-number-convert.png) | ![Chmod パーミッション](assets/screenshots/10-chmod.png) |
+
+| Cron ルール生成 | パスワード生成 |
+| --- | --- |
+| ![Cron ルール生成](assets/screenshots/11-cron-rules.png) | ![パスワード生成](assets/screenshots/12-password-generator.png) |
 
 ## ツール一覧
 

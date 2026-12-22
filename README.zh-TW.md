@@ -11,6 +11,8 @@
 開發者的「瑞士刀」工具箱，將 [magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）中的
 **類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十一類共 **202 個工具** 帶進了 VS Code。
 
+> VS Code Marketplace：<https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
+>
 > 官網（可搜尋工具清單 / 下載 .vsix）：<https://freewu.github.io/magic-tools-vscode/>
 
 - 左側活動列新增 **Magic Tools** 圖示，點開就是工具清單（可搜尋、依分類分組）
@@ -31,6 +33,18 @@
 | 時間戳轉換 | IP 子網路計算器 |
 | --- | --- |
 | ![時間戳轉換](assets/screenshots/05-timestamp.png) | ![IP 子網路計算器](assets/screenshots/06-subnet-calculator.png) |
+
+| Base64 編解碼 | Hash 值計算 |
+| --- | --- |
+| ![Base64 編解碼](assets/screenshots/07-base64.png) | ![Hash 值計算](assets/screenshots/08-hash.png) |
+
+| 進位轉換 | Chmod 權限 |
+| --- | --- |
+| ![進位轉換](assets/screenshots/09-number-convert.png) | ![Chmod 權限](assets/screenshots/10-chmod.png) |
+
+| Cron 規則產生 | 密碼產生 |
+| --- | --- |
+| ![Cron 規則產生](assets/screenshots/11-cron-rules.png) | ![密碼產生](assets/screenshots/12-password-generator.png) |
 
 ## 工具一覽
 

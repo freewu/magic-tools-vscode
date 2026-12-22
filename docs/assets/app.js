@@ -29,9 +29,11 @@
     const links = data.links || {};
     setHref('header-repo', links.repo);
     setHref('hero-marketplace', links.marketplace);
+    setHref('hero-marketplace-url', links.marketplace);
     setHref('hero-vsix', links.releases);
     setHref('feat-upstream', links.upstream);
     setHref('install-marketplace', links.marketplace);
+    setHref('install-marketplace-url', links.marketplace);
     setHref('install-openvsx', links.openVsx);
     setHref('install-releases', links.releases);
     setHref('dev-repo', links.repo);

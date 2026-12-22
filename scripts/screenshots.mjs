@@ -128,6 +128,62 @@ const SHOTS = [
     width: 1280,
     height: 800,
   },
+  {
+    file: '07-base64.png',
+    url: '/?app=Base64',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(document.querySelectorAll('textarea')[0], 'Hello, Magic Tools! 你好，开发者工具箱 🧰');
+      clickButton('Base64 编码');
+    `,
+  },
+  {
+    file: '08-hash.png',
+    url: '/?app=Hash',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(document.querySelectorAll('textarea')[0], 'https://github.com/freewu/magic-tools-vscode');
+    `,
+  },
+  {
+    file: '09-number-convert.png',
+    url: '/?app=NumberConvert',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(document.querySelectorAll('textarea')[0], '2024');
+    `,
+  },
+  {
+    file: '10-chmod.png',
+    url: '/?app=Chmod',
+    width: 1280,
+    height: 800,
+    script: `
+      setValue(document.querySelector('input'), '4755');
+      clickButton('解读');
+    `,
+  },
+  {
+    file: '11-cron-rules.png',
+    url: '/?app=CronRules',
+    width: 1280,
+    height: 800,
+    script: `
+      clickButton('每周一 09:00');
+    `,
+  },
+  {
+    file: '12-password-generator.png',
+    url: '/?app=PasswordGenerator',
+    width: 1280,
+    height: 800,
+    script: `
+      clickButton('生成密码');
+    `,
+  },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

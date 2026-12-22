@@ -93,6 +93,17 @@ for (const icon of ['icon-color.svg', 'icon.svg']) {
   copyFileSync(join(root, 'assets', icon), join(docsAssets, icon));
 }
 
+// 界面截图同步进站点 (GitHub Pages 只发布 docs/ 目录)
+const shotsSrc = join(root, 'assets', 'screenshots');
+const shotsDst = join(docsAssets, 'screenshots');
+mkdirSync(shotsDst, { recursive: true });
+let shotCount = 0;
+for (const file of readdirSync(shotsSrc)) {
+  if (!file.endsWith('.png')) continue;
+  copyFileSync(join(shotsSrc, file), join(shotsDst, file));
+  shotCount += 1;
+}
+
 // index.html 里的版本号 / 总数占位符同步一份, 保证禁用 JS 时看到的也是真实数据
 const indexPath = join(root, 'docs', 'index.html');
 const html = readFileSync(indexPath, 'utf8');
@@ -104,4 +115,5 @@ if (patched !== html) writeFileSync(indexPath, patched, 'utf8');
 console.log(
   `✓ docs/assets/tools-data.js — ${total} 个工具 / ${types.length} 个分类 (v${pkg.version})`,
 );
+console.log(`✓ docs/assets/screenshots/ — 同步 ${shotCount} 张界面截图`);
 console.log(`  ${types.map((type) => `${type.name} ${type.tools.length}`).join(' · ')}`);
