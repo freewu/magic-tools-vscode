@@ -8,7 +8,7 @@
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorías de
+La "navaja suiza" del desarrollador: reúne **207 herramientas** en 11 categorías de
 [magic-tools](https://github.com/freewu/magic-tools) (la versión de escritorio Tauri + React) —
 **conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / herramientas de red / herramientas de operaciones / herramientas para webmasters / otros** — directamente dentro de VS Code.
 
@@ -82,7 +82,7 @@ La "navaja suiza" del desarrollador: reúne **202 herramientas** en 11 categorí
 | Herramientas de red | 30 | Calculadora de subredes, VLSM, visualización CIDR, planificación VLAN, sumarización de rutas, asistente ACL, cabeceras de paquetes… |
 | Herramientas de operaciones | 20 | Generador de configuración, Sysctl / Systemd / Fstab / sshd_config, claves SSH, Umask, LVM / cuota / nivel de disco, analizador lsblk, filtro dmesg, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | Herramientas para webmasters | 13 | Analizador de UA, huella del navegador, análisis de cookies, robots / sitemap, densidad de palabras clave… |
-| Otros | 22 | Tienda de apps, favoritos, configuración, ayuda, comparación de archivos, comprobación de BOM, conteo de líneas, detección de palabras sensibles, decodificación QR, compresión / extracción ZIP, depuración WebSocket, teleprónter, pomodoro, metrónomo, arte ASCII, información de teclas, grabación de pantalla, expresiones regulares, calculadora CIDR, selector de color, papel cuadriculado |
+| Otros | 27 | Tienda de apps, favoritos, configuración, ayuda, comparación de archivos, comprobación de BOM, conteo de líneas, detección de palabras sensibles, decodificación QR, compresión / extracción ZIP, depuración WebSocket, teleprónter, pomodoro, metrónomo, arte ASCII, información de teclas, grabación de pantalla, expresiones regulares, calculadora CIDR, selector de color, papel cuadriculado, calculadora de bitrate y tamaño, VRAM de LLM, información de pistas multimedia, desplazamiento de línea de tiempo de subtítulos, calculadora de profundidad de campo |
 
 ## Uso
 
@@ -110,7 +110,7 @@ just dev-web     # solo frontend, abrir http://localhost:1212/?app=AESCrypto en 
 Otros comandos habituales (`just --list` muestra todos):
 
 ```bash
-just test            # prueba de humo: renderiza las 202 herramientas + el shell en jsdom
+just test            # prueba de humo: renderiza las 207 herramientas + el shell en jsdom
 just check           # comprobación de tipos de TypeScript (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # empaqueta magic-tools-<version>.vsix
@@ -133,7 +133,7 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 ├─ src/net/                  red del host: DNS / DNS inverso / Whois / sonda MTR / descarga de páginas
 ├─ webview/                  frontend WebView (React + antd, compilado con Vite)
 │  ├─ src/shell/             shell: lista de herramientas / contenedor de paneles / tema antd / registro de herramientas
-│  ├─ src/App/               202 herramientas (migradas de magic-tools, un directorio por herramienta)
+│  ├─ src/App/               207 herramientas (migradas de magic-tools, un directorio por herramienta)
 │  ├─ src/lib/               utilidades compartidas (bytes / codificación / archivos / bignumber / cifrado simétrico)
 │  ├─ src/hook/              contextos de locale / tema (zh-CN · zh-TW · en; sigue el tema claro/oscuro de VS Code)
 │  └─ src/lib/vscode.ts      puente de mensajes WebView <-> host (guardar archivo / abrir enlace / red / estado)
@@ -191,7 +191,7 @@ Sitio en producción: <https://freewu.github.io/magic-tools-vscode/>
 
 - Se eliminaron las capacidades específicas de Tauri: `webview/src/lib/tauri.ts` es un shim fino, guardar archivos usa
   `showSaveDialog` del host (con descarga del navegador como alternativa) y abrir enlaces usa `vscode.env.openExternal`.
-- Se migraron 11 categorías con 202 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
+- Se migraron 11 categorías con 207 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
   La categoría "juegos" del proyecto original no se migró (las categorías de imagen y otros están migradas por completo). La migración de otros adapta la navegación de Tienda de apps / Favoritos al mensaje `openTool` del host y el panel de sistema de Configuración a VS Code.
 - Las capacidades de red que el proyecto original implementa con comandos Rust de Tauri (DNS sin procesar / ICMP / Whois TCP /
   descarga de páginas sin CORS) se reimplementan en el host en `src/net/`; el webview envía

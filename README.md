@@ -8,7 +8,7 @@ English | [简体中文](https://github.com/freewu/magic-tools-vscode/blob/main/
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 categories from
+A developer's "Swiss Army knife" toolbox: it brings **207 tools** across 11 categories from
 [magic-tools](https://github.com/freewu/magic-tools) (the Tauri + React desktop app) —
 **type conversion / encoding & decoding / cryptography / value calculation / formatting / image / generators / network tools / ops tools / webmaster tools / misc** — right into VS Code.
 
@@ -82,7 +82,7 @@ A developer's "Swiss Army knife" toolbox: it brings **202 tools** across 11 cate
 | Network tools | 30 | Subnet calculator, VLSM, CIDR visualization, VLAN planning, route summarization, ACL helper, packet headers… |
 | Ops tools | 20 | Config generator, Sysctl / Systemd / Fstab / sshd_config, SSH keys, Umask, LVM / quota / disk watermark, lsblk parser, dmesg filter, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | Webmaster tools | 13 | UA parser, browser fingerprint, cookie analysis, robots / sitemap, keyword density… |
-| Misc | 22 | App store, favorites, settings, help, file diff, BOM check, line count, sensitive word detection, QR decode, ZIP compress / extract, WebSocket debug, teleprompter, pomodoro, metronome, ASCII text art, keyboard key info, screen recorder, regular expressions, CIDR calculator, color picker, grid paper |
+| Misc | 27 | App store, favorites, settings, help, file diff, BOM check, line count, sensitive word detection, QR decode, ZIP compress / extract, WebSocket debug, teleprompter, pomodoro, metronome, ASCII text art, keyboard key info, screen recorder, regular expressions, CIDR calculator, color picker, grid paper, bitrate & size calculator, LLM VRAM calculator, media track info, subtitle timeline shift, depth of field calculator |
 
 ## Usage
 
@@ -110,7 +110,7 @@ just dev-web     # frontend only, open http://localhost:1212/?app=AESCrypto in a
 Other common commands (`just --list` shows all):
 
 ```bash
-just test            # smoke test: render all 202 tools + shell in jsdom
+just test            # smoke test: render all 207 tools + shell in jsdom
 just check           # TypeScript type check (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # package magic-tools-<version>.vsix
@@ -133,7 +133,7 @@ You can also use the `.vscode/launch.json` configuration **Run Extension (Extens
 ├─ src/net/                  host network: DNS / reverse DNS / Whois / MTR probe / page fetching
 ├─ webview/                  WebView frontend (React + antd, built by Vite)
 │  ├─ src/shell/             shell: tool list / panel container / antd theme / tool registry
-│  ├─ src/App/               202 tools (migrated from magic-tools, one directory per tool)
+│  ├─ src/App/               207 tools (migrated from magic-tools, one directory per tool)
 │  ├─ src/lib/               shared utilities (bytes / encoding / files / bignumber / symmetric crypto)
 │  ├─ src/hook/              locale / theme contexts (zh-CN · zh-TW · en; follows VS Code light/dark)
 │  └─ src/lib/vscode.ts      WebView <-> host message bridge (save file / open link / network / state)
@@ -192,7 +192,7 @@ Live site: <https://freewu.github.io/magic-tools-vscode/>
 - Tauri-specific capabilities were removed during migration: `webview/src/lib/tauri.ts` is a thin shim,
   saving files uses the host `showSaveDialog` (falling back to browser download), and opening links uses
   `vscode.env.openExternal`.
-- Ported 11 categories with 202 tools: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
+- Ported 11 categories with 207 tools: `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`.
   The upstream "games" category was not ported (the image and misc categories are fully ported). The misc-category port adapts App Store / Favorites navigation to the host `openTool` message and the Settings system panel to VS Code.
 - Network capabilities that the upstream app implements with Tauri Rust commands (raw DNS / ICMP / TCP Whois /
   CORS-free page fetching) are re-implemented on the host side in `src/net/`; the webview dispatches

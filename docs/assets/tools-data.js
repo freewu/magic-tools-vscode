@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "1.8.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它 等 202 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它 等 207 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 202,
+  "total": 207,
   "types": [
     {
       "key": "convert",
@@ -979,6 +979,11 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "QuestionCircle"
         },
         {
+          "key": "LlmVram",
+          "name": "大模型显存",
+          "icon": "Thunderbolt"
+        },
+        {
           "key": "QrDecode",
           "name": "二维码解析",
           "icon": "Scan"
@@ -1002,6 +1007,21 @@ window.MAGIC_TOOLS_DATA = {
           "key": "Metronome",
           "name": "节拍器",
           "icon": "Audio"
+        },
+        {
+          "key": "DofCalc",
+          "name": "景深计算器",
+          "icon": "Camera"
+        },
+        {
+          "key": "BitrateCalc",
+          "name": "码率体积计算",
+          "icon": "VideoCamera"
+        },
+        {
+          "key": "MediaInfo",
+          "name": "媒体轨道信息",
+          "icon": "PlaySquare"
         },
         {
           "key": "SensitiveWord",
@@ -1047,6 +1067,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "RegexTester",
           "name": "正则表达式",
           "icon": "Function"
+        },
+        {
+          "key": "SubtitleShift",
+          "name": "字幕时间轴偏移",
+          "icon": "FieldTime"
         },
         {
           "key": "AsciiTextArt",
