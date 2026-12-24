@@ -84,7 +84,7 @@ const SHOTS = [
       setValue(document.querySelectorAll('textarea')[0], JSON.stringify({
         name: 'magic-tools-vscode',
         displayName: 'Magic Tools',
-        version: '1.8.0',
+        version: '2.31.0',
         publisher: 'bluefrog',
         categories: ['类型转换', '编解码', '加解密', '格式化', '运维工具'],
         features: [

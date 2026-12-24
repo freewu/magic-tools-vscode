@@ -1,7 +1,7 @@
 // 由 scripts/gen-docs.mjs 生成, 请勿手改 (改动会被下次生成覆盖)
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
-  "version": "1.8.0",
+  "version": "2.31.0",
   "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它 等 207 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
