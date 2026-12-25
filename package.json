@@ -2,7 +2,7 @@
   "name": "magic-tools-vscode",
   "displayName": "Magic Tools",
   "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 210 个工具, 左侧活动栏一键进入",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "publisher": "bluefrog",
   "icon": "assets/icon.png",
   "galleryBanner": {

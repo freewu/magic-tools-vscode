@@ -122,7 +122,7 @@ just docs-serve      # 公式サイトをローカルプレビュー http://loca
 just clean           # out/ dist/ *.vsix を削除
 ```
 
-バージョンは既定で `package.json` から読み込みます。一時的に上書きするには：`VERSION=2.31.0 just package`。
+バージョンは既定で `package.json` から読み込みます。一時的に上書きするには：`VERSION=2.32.0 just package`。
 
 VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張機能を実行 (拡張機能開発ホスト)** を選ぶと、自動的に `npm run build` が実行されます。
 
@@ -155,8 +155,8 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 `.github/workflows/release.yml` が `.vsix` のパッケージングと公開を行います：
 
 ```bash
-git tag v2.31.0            # バージョンは package.json と一致している必要があります (一致しない場合は workflow が失敗)
-git push origin v2.31.0
+git tag v2.32.0            # バージョンは package.json と一致している必要があります (一致しない場合は workflow が失敗)
+git push origin v2.32.0
 ```
 
 タグをプッシュする（または Actions で `Release VSIX` を手動実行してバージョンを入力する）と、自動的に：

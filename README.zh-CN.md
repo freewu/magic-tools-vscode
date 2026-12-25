@@ -122,7 +122,7 @@ just docs-serve      # 本地预览官网 http://localhost:1313
 just clean           # 清理 out/ dist/ *.vsix
 ```
 
-版本号默认读 `package.json`，可临时覆盖：`VERSION=2.31.0 just package`。
+版本号默认读 `package.json`，可临时覆盖：`VERSION=2.32.0 just package`。
 
 也可以用 VS Code 调试：`.vscode/launch.json` 里选择 **运行扩展 (扩展开发宿主)**，会自动先 `npm run build`。
 
@@ -155,8 +155,8 @@ just clean           # 清理 out/ dist/ *.vsix
 `.github/workflows/release.yml` 负责打包并发布 `.vsix`：
 
 ```bash
-git tag v2.31.0            # 版本号必须与 package.json 一致 (不一致则 workflow 直接报错)
-git push origin v2.31.0
+git tag v2.32.0            # 版本号必须与 package.json 一致 (不一致则 workflow 直接报错)
+git push origin v2.32.0
 ```
 
 推标签（或在 Actions 里手动触发 `Release VSIX` 并填版本号）后会自动：
