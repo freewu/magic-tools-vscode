@@ -16,6 +16,7 @@ export const APP_TYPES: ReadonlyArray<{ key: string; name: string }> = [
   { key: 'formatter', name: '格式化' },
   { key: 'image', name: '图片' },
   { key: 'generator', name: '生成器' },
+  { key: 'game', name: '游戏' },
   { key: 'network', name: '网络工具' },
   { key: 'ops', name: '运维工具' },
   { key: 'webmaster', name: '站长工具' },

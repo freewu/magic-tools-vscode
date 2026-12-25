@@ -1,5 +1,5 @@
 // 应用列表与菜单分组 (应用中心 / 我的收藏使用)
-import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, ClusterOutlined, ToolOutlined } from '@ant-design/icons';
+import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, TrophyOutlined, ClusterOutlined, ToolOutlined } from '@ant-design/icons';
 import { Badge } from 'antd';
 import type { ReactNode } from 'react';
 import { APP_LIST, APP_TYPES } from '../shell/registry';
@@ -36,6 +36,7 @@ export const genMenuList = (list: Array<AppItem>) => {
     formatter: <FormatPainterOutlined />,
     image: <PictureOutlined />,
     generator: <AppstoreAddOutlined />,
+    game: <TrophyOutlined />,
     network: <ClusterOutlined />,
     ops: <ToolOutlined />,
     webmaster: <GlobalOutlined />,

@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開発者向けの「スイスアーミーナイフ」ツールボックスです。[magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）の
-**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 11 カテゴリー、計 **207 個のツール** を VS Code に持ち込みました。
+**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ゲーム / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 12 カテゴリー、計 **210 個のツール** を VS Code に持ち込みました。
 
 > VS Code Marketplace：<https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
 >
@@ -77,7 +77,8 @@
 | 値計算 | 15 | CRC / BCC / LRC、2 の補数、サブネット、PPI、バイト容量、圧縮率、ローン… |
 | フォーマット | 12 | JSON / JSON5 / JS / XML / HTML / SQL / SVG フォーマッター、Markdown エディター、Mermaid、マインドマップ… |
 | 画像 | 19 | App Icon / ICO / GIF 生成、GIF 分割、画像リサイズ / 分割 / 透かし、画像スポイト / テーマカラー、グレースケール、ネガ、シャープ、画像から SVG、Base64 画像、ASCII 画像、プレースホルダー画像、コードスクリーンショット、Shield Badge、ピクセルアート… |
-| ジェネレーター | 14 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、数独、練習帳… |
+| ジェネレーター | 16 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、数独、練習帳、賞状、シュルテグリッド… |
+| ゲーム | 1 | 数独（4×4 / 6×6 / 9×9、メモ、ヒント、元に戻す、ベストタイム）|
 | ネットワークツール | 30 | サブネット計算、VLSM、CIDR 可視化、VLAN 設計、ルート集約、ACL ヘルパー、パケットヘッダー… |
 | 運用ツール | 20 | 設定ジェネレーター、Sysctl / Systemd / Fstab / sshd_config、SSH 鍵、Umask、LVM / クォータ / ディスク使用率予測、lsblk 解析、dmesg フィルター、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | ウェブマスターツール | 13 | UA 解析、ブラウザーフィンガープリント、Cookie 分析、robots / sitemap、キーワード密度… |
@@ -109,7 +110,7 @@ just dev-web     # フロントエンドのみ実行, ブラウザーで http://
 その他のよく使うコマンド（`just --list` で全一覧）：
 
 ```bash
-just test            # スモークテスト: jsdom で 207 個のツール + シェルをすべて描画
+just test            # スモークテスト: jsdom で 210 個のツール + シェルをすべて描画
 just check           # TypeScript 型チェック (ホスト + WebView の 2 つの tsconfig)
 just verify          # check + test + build + docs-check
 just package         # magic-tools-<version>.vsix をパッケージング
@@ -132,7 +133,7 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 ├─ src/net/                  ホストのネットワーク機能: DNS / 逆引き / Whois / MTR プローブ / ページ取得
 ├─ webview/                  WebView フロントエンド (React + antd, Vite ビルド)
 │  ├─ src/shell/             シェル: ツール一覧 / パネルコンテナー / antd テーマ適応 / ツールレジストリー
-│  ├─ src/App/               207 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
+│  ├─ src/App/               210 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
 │  ├─ src/lib/               共通ライブラリー (バイト/エンコード/ファイル/bignumber/対称暗号)
 │  ├─ src/hook/              locale / theme context (簡体・繁体・英語 / VSCode のライト・ダークに追従)
 │  └─ src/lib/vscode.ts      WebView <-> ホストのメッセージブリッジ (ファイル保存 / リンクを開く / ネットワークコマンド / 状態)
@@ -191,7 +192,7 @@ workflow はデプロイをスキップして warning を残します（失敗�
   `showSaveDialog` を使用（利用できない場合はブラウザーのダウンロードにフォールバック）、リンクを開く処理は
   `vscode.env.openExternal` を使用します。
 - `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc` の
-  11 カテゴリー、計 207 個のツールを移行しました。上流の「ゲーム」カテゴリーは移行していません（画像カテゴリーとその他カテゴリーはすべて移行済み）。その他カテゴリーの移行では、アプリストア / お気に入りのナビゲーションをホストの `openTool` メッセージに変更し、設定のシステムパネルを VS Code 版に適応させています。
+  12 カテゴリー、計 210 個のツールを移行しました。上流の「ゲーム」カテゴリーは現時点で数独のみを移行しています（その他のゲームは未移行）。画像・ジェネレーター・その他のカテゴリーはすべて移行済みです。その他カテゴリーの移行では、アプリストア / お気に入りのナビゲーションをホストの `openTool` メッセージに変更し、設定のシステムパネルを VS Code 版に適応させています。
 - 上流で Tauri の Rust コマンドに依存していたネットワーク機能（生 DNS / ICMP / TCP Whois / CORS なしのページ取得）は、
   拡張機能のホスト側 `src/net/` で再実装しました。webview は `webview/src/lib/net-bridge.ts` を通して
   「コマンド名 + 引数」（Tauri コマンドと同名）を送るため、DNS クエリ、MTR、Whois、ページ TDK、Sitemap 検出が拡張機能でも動作します：

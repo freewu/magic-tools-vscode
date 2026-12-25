@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "2.31.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 网络工具 / 运维工具 / 站长工具 / 其它 等 207 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 210 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 207,
+  "total": 210,
   "types": [
     {
       "key": "convert",
@@ -590,6 +590,11 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "VideoCamera"
         },
         {
+          "key": "CertificateGenerator",
+          "name": "奖状生成器",
+          "icon": "SafetyCertificate"
+        },
+        {
           "key": "ChatGenerator",
           "name": "聊天生成器",
           "icon": "Message"
@@ -603,6 +608,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "BeadPatternGenerator",
           "name": "拼豆图纸",
           "icon": "HeatMap"
+        },
+        {
+          "key": "SchulteGrid",
+          "name": "舒尔特方格",
+          "icon": "Border"
         },
         {
           "key": "SudokuGenerator",
@@ -633,6 +643,17 @@ window.MAGIC_TOOLS_DATA = {
           "key": "OTPGenerator",
           "name": "OTP 密码生成器",
           "icon": "Hourglass"
+        }
+      ]
+    },
+    {
+      "key": "game",
+      "name": "游戏",
+      "tools": [
+        {
+          "key": "Sudoku",
+          "name": "数独",
+          "icon": "BorderlessTable"
         }
       ]
     },
