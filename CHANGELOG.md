@@ -7,6 +7,23 @@
   找不到对应段落时发布流程会失败，避免发布没有变更说明的版本。
 - 详细协作/发布约定见 [AGENTS.md](AGENTS.md)。
 
+## [2.33.0] - 2026-12-28
+
+### 新增
+
+- 迁移上游「运维工具」（`ops`）分类新增的 7 个工具，工具总数 210 → 217，运维分类 20 → 27：
+  - 备份窗口与 RPO/RTO 计算（`BackupWindowCalc`）：按数据量、压缩去重、备份策略与带宽估算备份窗口、实际 RPO / RTO、恢复链与保留容量，附 3-2-1 自查；
+  - 磁盘 IOPS 性能估算（`DiskIopsCalc`）：HDD / SAS / SATA SSD / NVMe 基线、RAID 读写并行度与写惩罚、混合随机 IOPS、顺序带宽与重建时间；
+  - fail2ban 配置生成（`Fail2banGenerator`）：sshd / Nginx jail 预设、封禁策略与累进封禁、ignoreip 白名单、风险检查与校验 / 部署 / 解封命令；
+  - 防火墙规则生成（`FirewallGenerator`）：iptables 与 nftables 脚本，默认策略、SSH 限速、端口 / 范围 / 来源 / 协议规则、ICMP 与丢弃日志、风险检查与持久化命令；
+  - K8s 节点与 Pod 资源规划（`K8sResourceCalc`）：节点规格、预留、DaemonSet、Pod requests / limits / 副本数、可调度 Pod、最少与建议节点数、利用率与风险建议、Deployment YAML；
+  - 日志容量与保留估算（`LogCapacityCalc`）：每日日志量、节点、压缩、副本、开销、分片与保留天数，集群容量、节点数、Elasticsearch ILM / logrotate / Loki 配置与风险检查；
+  - sudoers 配置生成（`SudoersGenerator`）：用户或用户组、生效主机、Runas、命令白名单或 ALL、NOPASSWD / NOEXEC / SETENV / LOG_INPUT 选项、风险检查、visudo 校验与部署命令。
+
+### 变更
+
+- 同步更新 5 份 README、官网文案与工具数据（217 个工具 / 12 个分类）、`justfile`、截图脚本与界面截图。
+
 ## [2.32.0] - 2026-12-25
 
 ### 新增
