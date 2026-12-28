@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "2.32.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 210 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 217 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 210,
+  "total": 217,
   "types": [
     {
       "key": "convert",
@@ -818,6 +818,16 @@ window.MAGIC_TOOLS_DATA = {
       "name": "运维工具",
       "tools": [
         {
+          "key": "BackupWindowCalc",
+          "name": "备份窗口与 RPO/RTO 计算",
+          "icon": "Hourglass"
+        },
+        {
+          "key": "DiskIopsCalc",
+          "name": "磁盘 IOPS 性能估算",
+          "icon": "Hdd"
+        },
+        {
           "key": "DiskWatermark",
           "name": "磁盘水位预估",
           "icon": "Dashboard"
@@ -828,9 +838,19 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Wifi"
         },
         {
+          "key": "FirewallGenerator",
+          "name": "防火墙规则生成",
+          "icon": "Fire"
+        },
+        {
           "key": "ConfigGenerator",
           "name": "配置生成器",
           "icon": "Control"
+        },
+        {
+          "key": "LogCapacityCalc",
+          "name": "日志容量与保留估算",
+          "icon": "FileText"
         },
         {
           "key": "QuotaPlanner",
@@ -848,6 +868,11 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "FileSearch"
         },
         {
+          "key": "Fail2banGenerator",
+          "name": "fail2ban 配置生成",
+          "icon": "Safety"
+        },
+        {
           "key": "FstabGen",
           "name": "Fstab 生成与校验",
           "icon": "Table"
@@ -861,6 +886,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "IptablesRules",
           "name": "iptables 规则",
           "icon": "Fire"
+        },
+        {
+          "key": "K8sResourceCalc",
+          "name": "K8s 节点与 Pod 资源规划",
+          "icon": "Cluster"
         },
         {
           "key": "LsblkParser",
@@ -896,6 +926,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "SshdGen",
           "name": "sshd_config 生成器",
           "icon": "Lock"
+        },
+        {
+          "key": "SudoersGenerator",
+          "name": "sudoers 配置生成",
+          "icon": "SafetyCertificate"
         },
         {
           "key": "SysctlGen",

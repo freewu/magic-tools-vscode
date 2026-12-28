@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開發者的「瑞士刀」工具箱，將 [magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）中的
-**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 遊戲 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十二類共 **210 個工具** 帶進了 VS Code。
+**類型轉換 / 編解碼 / 加解密 / 值計算 / 格式化 / 圖片 / 產生器 / 遊戲 / 網路工具 / 運維工具 / 站長工具 / 其它** 等十二類共 **217 個工具** 帶進了 VS Code。
 
 > VS Code Marketplace：<https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
 >
@@ -80,7 +80,7 @@
 | 產生器 | 16 | 二維碼 / 條碼、密碼、OTP、Cron、Mock 資料、Gitignore、數獨、習字帖、獎狀、舒爾特方格… |
 | 遊戲 | 1 | 數獨（4×4 / 6×6 / 9×9、候選標記、提示、復原、最佳用時）|
 | 網路工具 | 30 | 子網路計算、VLSM、CIDR 視覺化、VLAN 規劃、路由彙總、ACL 助手、封包標頭… |
-| 運維工具 | 20 | 設定產生器、Sysctl / Systemd / Fstab / sshd_config、SSH 金鑰、Umask、LVM / 配額 / 磁碟水位、lsblk 解析、dmesg 過濾、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| 運維工具 | 27 | 設定產生器、Sysctl / Systemd / Fstab / sshd_config、SSH 金鑰、Umask、LVM / 配額 / 磁碟水位、lsblk 解析、dmesg 過濾、備份視窗與 RPO/RTO 計算、磁碟 IOPS 計算、fail2ban / 防火牆 / sudoers 設定產生、K8s 節點與 Pod 資源規劃、日誌容量與保留估算、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | 站長工具 | 13 | UA 解析、Browser 指紋、Cookie 分析、robots / sitemap、關鍵字密度… |
 | 其它 | 27 | 應用中心、我的最愛、設定、說明、檔案比對、BOM 檢查、行數統計、敏感詞偵測、二維碼解碼、ZIP 壓縮 / 解壓、WebSocket 偵錯、提詞器、番茄鐘、節拍器、ASCII 文字畫、按鍵資訊、螢幕錄製、正規表示式、CIDR 計算器、調色盤、網格紙、碼率體積計算、大模型顯存、媒體軌道資訊、字幕時間軸偏移、景深計算器 |
 
@@ -110,7 +110,7 @@ just dev-web     # 只執行前端, 瀏覽器開啟 http://localhost:1212/?app=A
 其他常用命令（`just --list` 查看全部）：
 
 ```bash
-just test            # 冒煙測試: 在 jsdom 中渲染全部 210 個工具 + 外殼
+just test            # 冒煙測試: 在 jsdom 中渲染全部 217 個工具 + 外殼
 just check           # TypeScript 類型檢查 (宿主 + WebView 兩套 tsconfig)
 just verify          # check + test + build + docs-check
 just package         # 封裝 magic-tools-<version>.vsix
@@ -133,7 +133,7 @@ just clean           # 清理 out/ dist/ *.vsix
 ├─ src/net/                  宿主網路能力: DNS / 反向解析 / Whois / MTR 探測 / 網頁擷取
 ├─ webview/                  WebView 前端 (React + antd, Vite 建置)
 │  ├─ src/shell/             外殼: 工具清單 / 面板容器 / antd 主題適配 / 工具註冊表
-│  ├─ src/App/               210 個工具 (遷移自 magic-tools, 每個目錄一個工具)
+│  ├─ src/App/               217 個工具 (遷移自 magic-tools, 每個目錄一個工具)
 │  ├─ src/lib/               共用工具庫 (位元組/編碼/檔案/bignumber/對稱加密)
 │  ├─ src/hook/              locale / theme context (簡體·繁體·英文 / 跟隨 VSCode 深淺色)
 │  └─ src/lib/vscode.ts      WebView <-> 宿主的訊息橋 (儲存檔案 / 開啟連結 / 網路命令 / 狀態)
@@ -191,7 +191,7 @@ just docs-serve    # 本機預覽 http://localhost:1313
 - 遷移時移除了 Tauri 相關能力：`webview/src/lib/tauri.ts` 變成薄殼，儲存檔案走宿主
   `showSaveDialog`，不可用時降級為瀏覽器下載；開啟連結走 `vscode.env.openExternal`。
 - 遷移了 `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc`
-  十二類共 210 個工具；上游「遊戲」類目前只遷移了數獨（其餘遊戲暫未遷移），圖片類、產生器類與其它類已全部遷移；其它類遷移同時把應用中心 / 我的最愛的導覽改為宿主 `openTool` 訊息，並將設定中的系統面板適配為 VS Code 版本。
+  十二類共 217 個工具；上游「遊戲」類目前只遷移了數獨（其餘遊戲暫未遷移），圖片類、產生器類、運維類與其它類已全部遷移；其它類遷移同時把應用中心 / 我的最愛的導覽改為宿主 `openTool` 訊息，並將設定中的系統面板適配為 VS Code 版本。
 - 上游依賴 Tauri Rust 命令的網路能力（原始 DNS / ICMP / TCP Whois / 無 CORS 網頁擷取）在擴充功能中由宿主側
   `src/net/` 重新實作，webview 透過 `webview/src/lib/net-bridge.ts` 傳遞「命令名 + 參數」（與 Tauri 命令同名），
   因此 DNS 查詢、MTR、Whois、網頁 TDK、Sitemap 偵測在擴充功能中可正常使用：
