@@ -27,7 +27,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  # 按版本号互斥: 推标签 + 手动重跑同一版本时排队, 避免重复发布 Marketplace
+  group: release-${{ inputs.version || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -165,8 +166,15 @@ jobs:
         if: env.VSCE_PAT != ''
         env:
           VSIX: ${{ steps.meta.outputs.vsix }}
+          VERSION: ${{ steps.meta.outputs.version }}
         run: |
           set -euo pipefail
+          # 幂等: 该版本已在 Marketplace 上则跳过, 保证同一版本只发布一次 (重跑 workflow 不报错)
+          if npx vsce show bluefrog.magic-tools-vscode --json 2>/dev/null \
+            | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let j={};try{j=JSON.parse(s)}catch{};process.exit((j.versions||[]).some(v=>v.version===process.env.VERSION)?0:1)})"; then
+            echo "::notice::bluefrog.magic-tools-vscode v${VERSION} 已在 Marketplace 上, 跳过重复发布"
+            exit 0
+          fi
           npm run publish -- --packagePath "${VSIX}"
 
       - name: 提示未配置 VSCE_PAT
