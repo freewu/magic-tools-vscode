@@ -7,6 +7,26 @@
   找不到对应段落时发布流程会失败，避免发布没有变更说明的版本。
 - 详细协作/发布约定见 [AGENTS.md](AGENTS.md)。
 
+## [2.34.0] - 2027-01-01
+
+### 新增
+
+- 迁移上游「运维工具」（`ops`）分类新增的 10 个工具，工具总数 217 → 227，运维分类 27 → 37：
+  - ss / netstat 输出解析（`SsNetstatParser`）：解析 ss 与 netstat 输出，统计监听端口、连接状态分布、远端连接与进程占用，标出监听在通配地址的高危端口，支持按状态 / 端口 / IP / 进程筛选并导出 TSV；
+  - 网卡 Bond / Bridge / VLAN 配置生成（`BondBridgeVlanGenerator`）：Linux bond 模式、bridge 端口与 VLAN 子接口配置，含冲突校验与 nmcli / netplan / ifcfg / systemd-networkd 四种格式输出；
+  - netplan 静态 IP 配置生成（`NetplanStaticIpGenerator`）：多网卡 Netplan YAML，支持 IPv4 / IPv6 多地址、默认网关、DNS 与静态路由及校验；
+  - Prometheus 存储容量估算（`PrometheusStorageCalc`）：按活跃序列数、采集间隔、每样本字节、保留天数与磁盘余量估算 TSDB 磁盘需求与写入速率，生成启动参数、记录 / 告警规则与分析命令；
+  - auditd 审计规则生成（`AuditdRulesGenerator`）：文件 watch、syscall 与特权规则、全局控制项、风险检查与 augenrules / ausearch / aureport 命令；
+  - Docker daemon.json 生成（`DockerDaemonJsonGenerator`）：数据目录、日志驱动与轮转、网桥地址池、镜像加速、资源限制与安全选项，附带 JSON 校验；
+  - Swap / ulimit 规划（`SwapUlimitPlanner`）：按内存与场景规划 Swap 与 swappiness，按并发连接推算 nofile / nproc，输出 sysctl / limits.conf / systemd 限制并做风险检查；
+  - 服务器并发与带宽估算（`ServerConcurrencyCalc`）：按日均 PV、单请求大小与峰值系数估算峰值 QPS、并发、带宽与服务器台数，附 Nginx / Tomcat 调优与压测命令；
+  - 端口规划表生成（`PortPlanningGenerator`）：整理服务、协议、端口范围、节点与暴露范围，检测端口冲突与公网高危暴露，导出 Markdown / CSV；
+  - TLS 安全配置生成（`TlsSecurityConfigGenerator`）：Nginx / Apache 现代 TLS 1.2 / 1.3 档案、加密套件、HSTS、OCSP Stapling、HTTP/2、mTLS 与校验命令。
+
+### 变更
+
+- 同步更新 5 份 README、官网文案与工具数据（227 个工具 / 12 个分类）、`justfile` 与截图脚本。
+
 ## [2.33.0] - 2026-12-28
 
 ### 新增
