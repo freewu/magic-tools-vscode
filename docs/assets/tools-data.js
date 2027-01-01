@@ -2,12 +2,12 @@
 window.MAGIC_TOOLS_DATA = {
   "name": "Magic Tools",
   "version": "2.33.0",
-  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 217 个工具, 左侧活动栏一键进入",
+  "description": "开发者工具箱: 类型转换 / 编解码 / 加解密 / 值计算 / 格式化 / 图片 / 生成器 / 游戏 / 网络工具 / 运维工具 / 站长工具 / 其它 等 227 个工具, 左侧活动栏一键进入",
   "publisher": "bluefrog",
   "extensionId": "bluefrog.magic-tools-vscode",
   "license": "MIT",
   "engines": "^1.75.0",
-  "total": 217,
+  "total": 227,
   "types": [
     {
       "key": "convert",
@@ -838,9 +838,19 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Wifi"
         },
         {
+          "key": "PortPlanningGenerator",
+          "name": "端口规划表生成",
+          "icon": "Table"
+        },
+        {
           "key": "FirewallGenerator",
           "name": "防火墙规则生成",
           "icon": "Fire"
+        },
+        {
+          "key": "ServerConcurrencyCalc",
+          "name": "服务器并发与带宽估算",
+          "icon": "Thunderbolt"
         },
         {
           "key": "ConfigGenerator",
@@ -853,9 +863,19 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "FileText"
         },
         {
+          "key": "BondBridgeVlanGenerator",
+          "name": "网卡 Bond/Bridge/VLAN 配置生成",
+          "icon": "Apartment"
+        },
+        {
           "key": "QuotaPlanner",
           "name": "文件系统配额估算",
           "icon": "DotChart"
+        },
+        {
+          "key": "AuditdRulesGenerator",
+          "name": "auditd 审计规则生成",
+          "icon": "Audit"
         },
         {
           "key": "Chmod",
@@ -866,6 +886,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "DmesgFilter",
           "name": "dmesg 关键字过滤",
           "icon": "FileSearch"
+        },
+        {
+          "key": "DockerDaemonJsonGenerator",
+          "name": "Docker daemon.json 生成",
+          "icon": "Container"
         },
         {
           "key": "Fail2banGenerator",
@@ -903,6 +928,11 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Hdd"
         },
         {
+          "key": "NetplanStaticIpGenerator",
+          "name": "netplan 静态 IP 配置生成",
+          "icon": "Global"
+        },
+        {
           "key": "NginxConfig",
           "name": "nginx 配置",
           "icon": "CloudServer"
@@ -913,9 +943,19 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "Hdd"
         },
         {
+          "key": "PrometheusStorageCalc",
+          "name": "Prometheus 存储容量估算",
+          "icon": "Dashboard"
+        },
+        {
           "key": "RAIDCalc",
           "name": "RAID 容量计算",
           "icon": "Database"
+        },
+        {
+          "key": "SsNetstatParser",
+          "name": "ss / netstat 输出解析",
+          "icon": "Api"
         },
         {
           "key": "SSHKeyGen",
@@ -933,6 +973,11 @@ window.MAGIC_TOOLS_DATA = {
           "icon": "SafetyCertificate"
         },
         {
+          "key": "SwapUlimitPlanner",
+          "name": "Swap / ulimit 规划",
+          "icon": "Control"
+        },
+        {
           "key": "SysctlGen",
           "name": "Sysctl 参数生成",
           "icon": "Sliders"
@@ -946,6 +991,11 @@ window.MAGIC_TOOLS_DATA = {
           "key": "TcRules",
           "name": "tc 规则",
           "icon": "Control"
+        },
+        {
+          "key": "TlsSecurityConfigGenerator",
+          "name": "TLS 安全配置生成",
+          "icon": "Lock"
         },
         {
           "key": "UmaskCalc",

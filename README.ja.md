@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 開発者向けの「スイスアーミーナイフ」ツールボックスです。[magic-tools](https://github.com/freewu/magic-tools)（Tauri + React 版）の
-**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ゲーム / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 12 カテゴリー、計 **217 個のツール** を VS Code に持ち込みました。
+**型変換 / エンコード・デコード / 暗号化・復号 / 値計算 / フォーマット / 画像 / ジェネレーター / ゲーム / ネットワークツール / 運用ツール / ウェブマスターツール / その他** という 12 カテゴリー、計 **227 個のツール** を VS Code に持ち込みました。
 
 > VS Code Marketplace：<https://marketplace.visualstudio.com/items?itemName=bluefrog.magic-tools-vscode>
 >
@@ -80,7 +80,7 @@
 | ジェネレーター | 16 | QR コード / バーコード、パスワード、OTP、Cron、モックデータ、Gitignore、数独、練習帳、賞状、シュルテグリッド… |
 | ゲーム | 1 | 数独（4×4 / 6×6 / 9×9、メモ、ヒント、元に戻す、ベストタイム）|
 | ネットワークツール | 30 | サブネット計算、VLSM、CIDR 可視化、VLAN 設計、ルート集約、ACL ヘルパー、パケットヘッダー… |
-| 運用ツール | 27 | 設定ジェネレーター、Sysctl / Systemd / Fstab / sshd_config、SSH 鍵、Umask、LVM / クォータ / ディスク使用率予測、lsblk 解析、dmesg フィルター、バックアップウィンドウと RPO/RTO 計算、ディスク IOPS 計算、fail2ban / ファイアウォール / sudoers 設定ジェネレーター、K8s ノードと Pod のリソース設計、ログ容量と保持期間の見積もり、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| 運用ツール | 37 | 設定ジェネレーター、Sysctl / Systemd / Fstab / sshd_config、SSH 鍵、Umask、LVM / クォータ / ディスク使用率予測、lsblk 解析、dmesg フィルター、バックアップウィンドウと RPO/RTO 計算、ディスク IOPS 計算、fail2ban / ファイアウォール / sudoers 設定ジェネレーター、K8s ノードと Pod のリソース設計、ログ容量と保持期間の見積もり、ss / netstat 出力解析、NIC Bond / Bridge / VLAN 設定ジェネレーター、netplan 静的 IP ジェネレーター、Prometheus ストレージ容量計算、auditd 監査ルールジェネレーター、Docker daemon.json ジェネレーター、Swap / ulimit プランナー、サーバー並列度と帯域計算、ポート計画表ジェネレーター、TLS セキュリティ設定ジェネレーター、Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | ウェブマスターツール | 13 | UA 解析、ブラウザーフィンガープリント、Cookie 分析、robots / sitemap、キーワード密度… |
 | その他 | 27 | アプリストア、お気に入り、設定、ヘルプ、ファイル差分、BOM チェック、行数カウント、センシティブワード検出、QR デコード、ZIP 圧縮 / 解凍、WebSocket デバッグ、プロンプター、ポモドーロ、メトロノーム、ASCII テキストアート、キーボードキー情報、画面録画、正規表現、CIDR 計算機、カラーピッカー、方眼紙、ビットレート・容量計算、LLM VRAM 計算、メディアトラック情報、字幕タイムラインシフト、被写界深度計算機 |
 
@@ -110,7 +110,7 @@ just dev-web     # フロントエンドのみ実行, ブラウザーで http://
 その他のよく使うコマンド（`just --list` で全一覧）：
 
 ```bash
-just test            # スモークテスト: jsdom で 217 個のツール + シェルをすべて描画
+just test            # スモークテスト: jsdom で 227 個のツール + シェルをすべて描画
 just check           # TypeScript 型チェック (ホスト + WebView の 2 つの tsconfig)
 just verify          # check + test + build + docs-check
 just package         # magic-tools-<version>.vsix をパッケージング
@@ -133,7 +133,7 @@ VS Code でのデバッグも可能です：`.vscode/launch.json` で **拡張�
 ├─ src/net/                  ホストのネットワーク機能: DNS / 逆引き / Whois / MTR プローブ / ページ取得
 ├─ webview/                  WebView フロントエンド (React + antd, Vite ビルド)
 │  ├─ src/shell/             シェル: ツール一覧 / パネルコンテナー / antd テーマ適応 / ツールレジストリー
-│  ├─ src/App/               217 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
+│  ├─ src/App/               227 個のツール (magic-tools から移行, 1 ツール 1 ディレクトリー)
 │  ├─ src/lib/               共通ライブラリー (バイト/エンコード/ファイル/bignumber/対称暗号)
 │  ├─ src/hook/              locale / theme context (簡体・繁体・英語 / VSCode のライト・ダークに追従)
 │  └─ src/lib/vscode.ts      WebView <-> ホストのメッセージブリッジ (ファイル保存 / リンクを開く / ネットワークコマンド / 状態)
@@ -192,7 +192,7 @@ workflow はデプロイをスキップして warning を残します（失敗�
   `showSaveDialog` を使用（利用できない場合はブラウザーのダウンロードにフォールバック）、リンクを開く処理は
   `vscode.env.openExternal` を使用します。
 - `convert / codec / crypto / value-calc / formatter / image / generator / network / ops / webmaster / misc` の
-  12 カテゴリー、計 217 個のツールを移行しました。上流の「ゲーム」カテゴリーは現時点で数独のみを移行しています（その他のゲームは未移行）。画像・ジェネレーター・運用・その他のカテゴリーはすべて移行済みです。その他カテゴリーの移行では、アプリストア / お気に入りのナビゲーションをホストの `openTool` メッセージに変更し、設定のシステムパネルを VS Code 版に適応させています。
+  12 カテゴリー、計 227 個のツールを移行しました。上流の「ゲーム」カテゴリーは現時点で数独のみを移行しています（その他のゲームは未移行）。画像・ジェネレーター・運用・その他のカテゴリーはすべて移行済みです。その他カテゴリーの移行では、アプリストア / お気に入りのナビゲーションをホストの `openTool` メッセージに変更し、設定のシステムパネルを VS Code 版に適応させています。
 - 上流で Tauri の Rust コマンドに依存していたネットワーク機能（生 DNS / ICMP / TCP Whois / CORS なしのページ取得）は、
   拡張機能のホスト側 `src/net/` で再実装しました。webview は `webview/src/lib/net-bridge.ts` を通して
   「コマンド名 + 引数」（Tauri コマンドと同名）を送るため、DNS クエリ、MTR、Whois、ページ TDK、Sitemap 検出が拡張機能でも動作します：

@@ -8,7 +8,7 @@
 [![Website](https://img.shields.io/badge/website-freewu.github.io-3794ff)](https://freewu.github.io/magic-tools-vscode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-La "navaja suiza" del desarrollador: reúne **217 herramientas** en 12 categorías de
+La "navaja suiza" del desarrollador: reúne **227 herramientas** en 12 categorías de
 [magic-tools](https://github.com/freewu/magic-tools) (la versión de escritorio Tauri + React) —
 **conversión de tipos / codificación y decodificación / criptografía / cálculo de valores / formateo / imagen / generadores / juegos / herramientas de red / herramientas de operaciones / herramientas para webmasters / otros** — directamente dentro de VS Code.
 
@@ -81,7 +81,7 @@ La "navaja suiza" del desarrollador: reúne **217 herramientas** en 12 categorí
 | Generadores | 16 | Códigos QR / de barras, contraseñas, OTP, Cron, datos de prueba, Gitignore, sudoku, cuadernos de caligrafía, certificados, cuadrículas de Schulte… |
 | Juegos | 1 | Sudoku (4×4 / 6×6 / 9×9, notas, pistas, deshacer, mejores tiempos) |
 | Herramientas de red | 30 | Calculadora de subredes, VLSM, visualización CIDR, planificación VLAN, sumarización de rutas, asistente ACL, cabeceras de paquetes… |
-| Herramientas de operaciones | 27 | Generador de configuración, Sysctl / Systemd / Fstab / sshd_config, claves SSH, Umask, LVM / cuota / nivel de disco, analizador lsblk, filtro dmesg, calculadora de ventana de copia de seguridad y RPO/RTO, calculadora de IOPS de disco, generadores de configuración de fail2ban / firewall / sudoers, planificador de recursos de K8s (nodos y Pods), estimador de capacidad y retención de logs, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
+| Herramientas de operaciones | 37 | Generador de configuración, Sysctl / Systemd / Fstab / sshd_config, claves SSH, Umask, LVM / cuota / nivel de disco, analizador lsblk, filtro dmesg, calculadora de ventana de copia de seguridad y RPO/RTO, calculadora de IOPS de disco, generadores de configuración de fail2ban / firewall / sudoers, planificador de recursos de K8s (nodos y Pods), estimador de capacidad y retención de logs, analizador de salida ss / netstat, generador de configuración Bond / Bridge / VLAN, generador de IP estática netplan, calculadora de almacenamiento Prometheus, generador de reglas auditd, generador de daemon.json de Docker, planificador Swap / ulimit, calculadora de concurrencia y ancho de banda del servidor, generador de tabla de planificación de puertos, generador de configuración TLS segura, Chmod / iptables / tc / nginx / htpasswd / BDP / NVR / RAID… |
 | Herramientas para webmasters | 13 | Analizador de UA, huella del navegador, análisis de cookies, robots / sitemap, densidad de palabras clave… |
 | Otros | 27 | Tienda de apps, favoritos, configuración, ayuda, comparación de archivos, comprobación de BOM, conteo de líneas, detección de palabras sensibles, decodificación QR, compresión / extracción ZIP, depuración WebSocket, teleprónter, pomodoro, metrónomo, arte ASCII, información de teclas, grabación de pantalla, expresiones regulares, calculadora CIDR, selector de color, papel cuadriculado, calculadora de bitrate y tamaño, VRAM de LLM, información de pistas multimedia, desplazamiento de línea de tiempo de subtítulos, calculadora de profundidad de campo |
 
@@ -111,7 +111,7 @@ just dev-web     # solo frontend, abrir http://localhost:1212/?app=AESCrypto en 
 Otros comandos habituales (`just --list` muestra todos):
 
 ```bash
-just test            # prueba de humo: renderiza las 217 herramientas + el shell en jsdom
+just test            # prueba de humo: renderiza las 227 herramientas + el shell en jsdom
 just check           # comprobación de tipos de TypeScript (host + WebView)
 just verify          # check + test + build + docs-check
 just package         # empaqueta magic-tools-<version>.vsix
@@ -134,7 +134,7 @@ También puedes depurar desde VS Code: elige **Ejecutar extensión (Extension De
 ├─ src/net/                  red del host: DNS / DNS inverso / Whois / sonda MTR / descarga de páginas
 ├─ webview/                  frontend WebView (React + antd, compilado con Vite)
 │  ├─ src/shell/             shell: lista de herramientas / contenedor de paneles / tema antd / registro de herramientas
-│  ├─ src/App/               217 herramientas (migradas de magic-tools, un directorio por herramienta)
+│  ├─ src/App/               227 herramientas (migradas de magic-tools, un directorio por herramienta)
 │  ├─ src/lib/               utilidades compartidas (bytes / codificación / archivos / bignumber / cifrado simétrico)
 │  ├─ src/hook/              contextos de locale / tema (zh-CN · zh-TW · en; sigue el tema claro/oscuro de VS Code)
 │  └─ src/lib/vscode.ts      puente de mensajes WebView <-> host (guardar archivo / abrir enlace / red / estado)
@@ -192,7 +192,7 @@ Sitio en producción: <https://freewu.github.io/magic-tools-vscode/>
 
 - Se eliminaron las capacidades específicas de Tauri: `webview/src/lib/tauri.ts` es un shim fino, guardar archivos usa
   `showSaveDialog` del host (con descarga del navegador como alternativa) y abrir enlaces usa `vscode.env.openExternal`.
-- Se migraron 12 categorías con 217 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / game / network / ops / webmaster / misc`.
+- Se migraron 12 categorías con 227 herramientas: `convert / codec / crypto / value-calc / formatter / image / generator / game / network / ops / webmaster / misc`.
   De la categoría "juegos" de upstream por ahora solo se ha migrado el sudoku (el resto de juegos aún no está migrado); las categorías de imagen, generadores, operaciones y otros están migradas por completo.
   La categoría "juegos" del proyecto original no se migró (las categorías de imagen y otros están migradas por completo). La migración de otros adapta la navegación de Tienda de apps / Favoritos al mensaje `openTool` del host y el panel de sistema de Configuración a VS Code.
 - Las capacidades de red que el proyecto original implementa con comandos Rust de Tauri (DNS sin procesar / ICMP / Whois TCP /
